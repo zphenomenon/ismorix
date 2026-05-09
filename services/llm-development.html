@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Custom LLM Development — Services — Ismorix</title>
+<meta name="description" content="Custom LLM development from Ismorix: domain-aligned models, fine-tunes, distillations. Trained, evaluated, and deployed on infrastructure you own." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>Custom LLM Development</div>
+    <span class="eyebrow violet"><span class="dot"></span>LLM Development · 12–24 weeks</span>
+    <h1>Models that know your domain. Owned by you.</h1>
+    <p>From a 3B-parameter distilled domain model to a 70B continued-pretrain on your sovereign cluster, we have shipped LLMs across every modern training regime since 2021. The work is rigorous, the evaluations are real, and the model is yours.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#scope">What we cover</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#evals">Evaluation discipline</a></li>
+          <li><a href="#stack">Reference stack</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="scope">What we cover</h2>
+        <ul>
+          <li><strong>Domain pretraining</strong> — continued pretraining on private corpora, with deduplication and contamination scrubs.</li>
+          <li><strong>Supervised fine-tuning</strong> — instruction tuning on curated and synthetic datasets, with rigorous label-quality gating.</li>
+          <li><strong>RLHF / DPO / RLAIF</strong> — preference optimisation when you have the data; bootstrapped pipelines when you don't.</li>
+          <li><strong>Distillation</strong> — shrinking a 70B teacher into a 7B student that runs on a single A100 — with the eval scores to prove it.</li>
+          <li><strong>Quantisation & compression</strong> — int4/int8 quantisation with task-conditioned calibration.</li>
+          <li><strong>Deployment</strong> — vLLM, TensorRT-LLM, and Triton serving on your infrastructure, with full observability.</li>
+        </ul>
+
+        <h2 id="process">Process</h2>
+        <ol>
+          <li><strong>Week 0–2.</strong> Data audit, evaluation surface design, baselines on three open weights.</li>
+          <li><strong>Week 3–6.</strong> Curation, deduplication, contamination scrub. First training runs at 7B scale.</li>
+          <li><strong>Week 7–14.</strong> Production training run(s). Continuous eval on a held-out and adversarial suite.</li>
+          <li><strong>Week 15–20.</strong> Distillation, quantisation, and serving infrastructure.</li>
+          <li><strong>Week 21–24.</strong> Deployment, runbooks, training, handoff.</li>
+        </ol>
+
+        <h2 id="evals">Evaluation discipline</h2>
+        <p>The single most common failure mode in LLM work is unprincipled evaluation. We do not ship a model without a written evaluation surface that includes:</p>
+        <ul>
+          <li>A held-out, contamination-free benchmark suite.</li>
+          <li>Adversarial probes built specifically for your domain and threat model.</li>
+          <li>Behavioural evals (refusal calibration, format compliance, hallucination scoring).</li>
+          <li>Production shadow-eval against the previous model for at least 14 days.</li>
+        </ul>
+        <blockquote>The eval surface is more valuable than the model. The model decays; the evals are how you replace it without flying blind.</blockquote>
+
+        <h2 id="stack">Reference stack</h2>
+        <pre><code>Training:       PyTorch · DeepSpeed · Megatron-LM · FlashAttention 3
+Data:           DuckDB · Apache Arrow · Polars · custom dedup pipeline
+Evals:          Internal harness + lm-evaluation-harness + domain probes
+Serving:        vLLM · TensorRT-LLM · Triton · custom KV-cache plane
+Observability:  Sentinel (drift, hallucination, cost attribution)
+Infra:          ca-central-1 · multi-region GPU mesh · sovereign options</code></pre>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>12–24 weeks</td></tr>
+            <tr><th>Fee</th><td>$420k–$1.4M CAD, fixed-fee with milestone billing</td></tr>
+            <tr><th>Model sizes</th><td>1B–70B parameter range, dense or MoE</td></tr>
+            <tr><th>Pass-throughs</th><td>GPU and storage costs, billed monthly at provider rates</td></tr>
+            <tr><th>Deliverables</th><td>Model weights, training code, eval harness, serving infrastructure, runbook</td></tr>
+            <tr><th>Ownership</th><td>You own the weights, the data, the code</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../case-studies/document-intelligence.html">Federal-grade document intelligence</a> for an LLM development engagement on sovereign infrastructure, and <a href="../products/neuralforge.html">NeuralForge</a> — the platform that powers most of our training work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Build a model your team owns.</h2>
+        <p class="mb-0">We start most LLM engagements with a four-week diagnostic.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

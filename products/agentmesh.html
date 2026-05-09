@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AgentMesh — Multi-agent orchestration — Ismorix</title>
+<meta name="description" content="AgentMesh is the production agent runtime: typed contracts, append-only event logs, rollback at every boundary." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>AgentMesh</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow violet"><span class="dot"></span>Agent runtime</span>
+        <h1>AgentMesh.</h1>
+        <p class="lead">Production agent orchestration with typed contracts, append-only event logs, and rollback at every boundary. The runtime under every multi-agent system Ismorix has shipped since 2023.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">agentmesh / traces / req_8f3c2a / waterfall</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="440" fill="#06090f"/>
+          <text x="20" y="30" fill="#fff" font-family="Space Grotesk" font-size="15" font-weight="600">trace · req_8f3c2a</text>
+          <text x="20" y="48" fill="#5d6a85" font-family="JetBrains Mono" font-size="11">total 312ms · cost $0.0091 · status ok ✓</text>
+
+          <!-- waterfall -->
+          <g font-family="JetBrains Mono" font-size="11">
+            <text x="20" y="92" fill="#cdd5e6">router/v3</text>
+            <rect x="160" y="80" width="38" height="14" rx="3" fill="#00d4ff"/>
+            <text x="660" y="92" fill="#5d6a85" text-anchor="end">14ms · gpt-4o-mini</text>
+
+            <text x="20" y="122" fill="#cdd5e6">retrieve/2.1</text>
+            <rect x="200" y="110" width="84" height="14" rx="3" fill="#7c3aed"/>
+            <text x="660" y="122" fill="#5d6a85" text-anchor="end">42ms · hybrid · 12 docs</text>
+
+            <text x="20" y="152" fill="#cdd5e6">reason/4.0</text>
+            <rect x="284" y="140" width="220" height="14" rx="3" fill="#b6ff00"/>
+            <text x="660" y="152" fill="#5d6a85" text-anchor="end">156ms · aurora-3 7b</text>
+
+            <text x="20" y="182" fill="#cdd5e6">verify/1.6</text>
+            <rect x="504" y="170" width="48" height="14" rx="3" fill="#ffb84d"/>
+            <text x="660" y="182" fill="#5d6a85" text-anchor="end">28ms · pass ✓</text>
+
+            <text x="20" y="212" fill="#cdd5e6">write/2.3</text>
+            <rect x="552" y="200" width="60" height="14" rx="3" fill="#ff5d8f"/>
+            <text x="660" y="212" fill="#5d6a85" text-anchor="end">42ms</text>
+          </g>
+
+          <!-- contract panel -->
+          <g transform="translate(20,250)">
+            <rect width="660" height="170" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">CONTRACT · reason/4.0</text>
+            <g font-family="JetBrains Mono" font-size="12">
+              <text x="14" y="50" fill="#5d6a85">input:</text>
+              <text x="60" y="50" fill="#cdf3ff">{ query: string, context: Doc[], constraints: Constraint[] }</text>
+              <text x="14" y="72" fill="#5d6a85">output:</text>
+              <text x="60" y="72" fill="#b6ff00">{ answer: string, citations: Cite[], confidence: number }</text>
+              <text x="14" y="100" fill="#5d6a85">checks:</text>
+              <text x="60" y="100" fill="#cdf3ff">schema · confidence&gt;0.6 · citations.length&gt;0 · pii.absent</text>
+              <text x="14" y="122" fill="#5d6a85">on_fail:</text>
+              <text x="60" y="122" fill="#ffb84d">retry(reason@8b) · then escalate(reason@70b) · then write/safe</text>
+              <text x="14" y="148" fill="#5d6a85">rollback:</text>
+              <text x="60" y="148" fill="#ff5d8f">reversible(no_external_writes)</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <span class="eyebrow violet"><span class="dot"></span>Why AgentMesh</span>
+      <h2>The five things production agent systems need. All built in.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Typed contracts</h3>
+        <p>Every agent boundary is a versioned schema. Pre/postconditions are first-class. Schema mismatch is a routed event, not a silent failure.</p>
+      </div>
+      <div class="card violet">
+        <h3>Append-only event log</h3>
+        <p>State is a function of the log. Every output is reproducible byte-for-byte. Every incident is replayable from any timestamp.</p>
+      </div>
+      <div class="card lime">
+        <h3>Cost-aware routing</h3>
+        <p>Try the smallest model that passes the verifier. Average 4× cost reduction on agent workloads versus naive single-model loops.</p>
+      </div>
+      <div class="card violet">
+        <h3>Verifier framework</h3>
+        <p>Schema, semantic, safety, and business-rule verifiers at every boundary. Verifiers are typed, composable, and version-pinned.</p>
+      </div>
+      <div class="card lime">
+        <h3>Contract-level rollback</h3>
+        <p>Every action is reversible at the contract boundary, or it is not allowed. Side-effecting tools declare their compensations.</p>
+      </div>
+      <div class="card">
+        <h3>OTEL-native traces</h3>
+        <p>Full distributed tracing in OpenTelemetry format. Plugs into your existing observability without lock-in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Languages</th><td>Python · TypeScript SDKs · Rust event plane</td></tr>
+        <tr><th>Deployment</th><td>Self-managed (Helm) or fully managed in your VPC</td></tr>
+        <tr><th>Throughput</th><td>Tested at 12k req/sec per cluster · sub-50ms control overhead</td></tr>
+        <tr><th>Models</th><td>Any OpenAI-compatible · vLLM · Anthropic · Bedrock · self-hosted</td></tr>
+        <tr><th>Pricing</th><td>From $1,800 / month · Enterprise from $9k / month</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Stop debugging agent loops in production.</h2>
+        <p class="mb-0">Move to a runtime that traces, versions, and rolls back.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

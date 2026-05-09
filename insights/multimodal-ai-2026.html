@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Multimodal AI in 2026 — Insights — Ismorix</title>
+<meta name="description" content="Vision, speech, and language are converging in production. What's actually shipping, what's still research, and where to spend your time." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>Multimodal AI in 2026</div>
+    <span class="eyebrow lime"><span class="dot"></span>Frontier</span>
+    <div class="article-meta">
+      <span>Nov 2025</span><span class="dot"></span>
+      <span>10 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>Multimodal AI in 2026.</h1>
+    <p>Vision, speech, and language are converging in production. What's actually shipping, what's still research, and where to spend your time.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The unification finally happened</h2>
+      <p>For most of the past five years, "multimodal" was a marketing word more than an engineering one. In 2026, that is no longer true. We have shipped three production systems in the last year that consume vision, language, and audio in a single forward pass. The accuracy is real, the latency is acceptable, and the engineering pattern is now repeatable.</p>
+
+      <h2>What's actually shipping</h2>
+      <ul>
+        <li><strong>Vision-language for documents.</strong> Layout-aware extraction is now better with a single multimodal model than a pipeline of OCR + structure + entity extraction. We have moved several engagements off the pipeline and onto the unified model.</li>
+        <li><strong>Speech-language for support.</strong> Real-time speech-to-thought-to-speech in agent meshes, with sub-400ms turn latency on a single H100. The cost has fallen 8× in 18 months.</li>
+        <li><strong>Vision-action for industrial inspection.</strong> Models that look at a defect, score it, and emit the action a robot or operator should take, all in one pass.</li>
+      </ul>
+
+      <h2>What's still research</h2>
+      <ul>
+        <li><strong>Long video understanding.</strong> Models that genuinely reason over hours of video are not yet production-ready outside narrow domains.</li>
+        <li><strong>Cross-modal grounding at scale.</strong> A multimodal model that says "in figure 3 on page 8, that pixel is the artery" with citation faithfulness is still painfully expensive.</li>
+        <li><strong>Sound-event understanding in noisy environments.</strong> Industrial-grade audio reasoning remains hard. Pipelines still beat unified models on most benchmarks.</li>
+      </ul>
+
+      <h2>Where to spend your time</h2>
+      <p>If you have a multimodal opportunity in your roadmap, this is our prioritisation:</p>
+      <ol>
+        <li><strong>Document intelligence.</strong> If you process documents at scale, multimodal is a 30–50% accuracy uplift over pipeline approaches. This is the highest-ROI opportunity in 2026.</li>
+        <li><strong>Voice agents.</strong> If your customer surface includes voice, the unit economics finally justify a serious investment.</li>
+        <li><strong>Vision + reasoning.</strong> If your vision system today produces a label that a human then interprets, the multimodal version that produces the interpretation directly is shipping in the next 12 months.</li>
+      </ol>
+
+      <h2>The architectural pattern that wins</h2>
+      <p>For most enterprise multimodal workloads, we deploy a two-tier system: a fast small multimodal screen routes most traffic, and a larger multimodal reasoner handles the cases the screen flags. This is the same routing discipline that wins in language-only stacks, applied to multimodal.</p>
+
+      <h2>The infrastructure caveat</h2>
+      <p>Multimodal inference is bandwidth-bound, not compute-bound, on most current hardware. KV-cache management is harder, batching is less efficient, and your latency profile is bursty. Plan capacity with 30–50% more headroom than a pure-text workload.</p>
+
+      <p>For where this lands in production, see <a href="../products/voxel.html">Voxel</a> and our <a href="../services/computer-vision.html">computer-vision service</a>.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Multimodal opportunity in your roadmap?</h2>
+        <p class="mb-0">Most engagements start with a four-week diagnostic.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

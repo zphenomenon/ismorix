@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>National hospital imaging triage — Case study — Ismorix</title>
+<meta name="description" content="A 36-week engagement that triages 1.2M scans per month across a national hospital network. PHIPA-aligned, 3.4× radiologist productivity lift." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Hospital imaging</div>
+    <span class="eyebrow violet"><span class="dot"></span>Healthcare · 36 weeks · 2023–2024</span>
+    <h1>Triage 1.2M scans / month for a national hospital network.</h1>
+    <p>Eighteen hospitals, three imaging modalities, one chronic radiologist shortage. Our brief was to design an AI-assisted triage system that prioritised acute findings without inserting itself into the diagnostic workflow. The result has been in continuous production since 2024.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">1.2M</span><span class="label">scans / month</span></div>
+      <div class="stat"><span class="num">3.4×</span><span class="label">radiologist productivity</span></div>
+      <div class="stat"><span class="num">9.4 min</span><span class="label">acute case time-to-read</span></div>
+      <div class="stat"><span class="num">PHIPA</span><span class="label">aligned</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>The network's radiology backlog had grown to 14 days for non-acute studies. Acute findings — pulmonary embolism, intracranial haemorrhage, large-vessel occlusion — were occasionally read late because they sat in the same queue as routine chest X-rays. Existing point solutions covered single-modality findings but did not solve the queue problem.</p>
+      <p>Constraints were strict. PHIPA-aligned. DICOM-native. No model output could leave the radiologist's workstation. No deviation from the existing PACS-driven workflow. And every finding had to be auditable down to the model version, weights file, and exact study slice.</p>
+
+      <h2>The approach</h2>
+      <p>The build had three layers:</p>
+      <ul>
+        <li><strong>Ingestion.</strong> A DICOM-native ingestion plane intercepting studies as they landed in PACS. No copies left the hospital. Voxel ran at the edge in each facility.</li>
+        <li><strong>Triage models.</strong> Five domain-specific models — chest CT, head CT, head MRI, abdominal CT, chest X-ray — each fine-tuned from a shared backbone we trained on a curated, federated dataset across the network.</li>
+        <li><strong>Routing.</strong> A confidence-routed worklist that surfaces high-priority studies to the next available radiologist, with the model's explainability output as a glance-able overlay.</li>
+      </ul>
+
+      <h2>Evaluation discipline</h2>
+      <p>We co-designed the evaluation surface with three radiologist leads from the network. The eval suite includes a held-out set of 18,000 expert-adjudicated studies, an adversarial subset weighted toward hard cases (motion artefact, partial occlusion, small lesions), and a continuous shadow-eval against production traffic.</p>
+      <blockquote>"For the first time, we have a number we can defend in front of an audit committee. We know the system's recall on PE on a Tuesday afternoon, on a Saturday night, and after a software update."<br/>— Director of Imaging Informatics</blockquote>
+
+      <h2>The outcome</h2>
+      <p>Twelve months into production, the network's mean time-to-read for acute findings dropped from 38 minutes to 9.4 minutes. Radiologist throughput on routine studies increased 3.4×, attributed primarily to the worklist routing. The system has handled more than 14M studies cumulatively with zero PHI leakage events flagged in audit.</p>
+      <p>The advisory board's healthcare advisor — a practicing radiologist — sits on the system's monthly clinical-safety review and signs off on every model retraining cycle.</p>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/voxel.html">Voxel</a> — vision toolkit and edge inference</li>
+        <li><a href="../products/sentinel.html">Sentinel</a> — observability with PHIPA-compatible audit log</li>
+        <li><a href="../products/neuralforge.html">NeuralForge</a> — federated training across the network</li>
+        <li>NVIDIA Jetson Orin at edge · H100 cluster for retrain runs</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="../services/computer-vision.html">our computer-vision service</a> and the <a href="../products/voxel.html">Voxel product</a> that powers this engagement.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Imaging engagement in mind?</h2>
+        <p class="mb-0">Our healthcare advisor reviews every imaging engagement at scoping.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

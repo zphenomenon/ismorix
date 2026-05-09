@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Safety & Red-Teaming — Services — Ismorix</title>
+<meta name="description" content="Adversarial probing, jailbreak resilience, output guardrails, and SOC 2-aligned governance documentation." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>AI Safety & Red-Teaming</div>
+    <span class="eyebrow violet"><span class="dot"></span>AI Safety · 6–10 weeks</span>
+    <h1>Find the failure before your users do.</h1>
+    <p>Every Ismorix safety engagement is led by a senior researcher who has spent years inside frontier labs. We do not run a script and call it a report. We probe like an adversary, document like an auditor, and remediate like an engineer.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#vectors">Probe vectors</a></li>
+          <li><a href="#governance">Governance docs</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="scope">Scope of a safety engagement</h2>
+        <ul>
+          <li><strong>Threat modelling.</strong> Adversary classes, motivations, capability assumptions, success criteria.</li>
+          <li><strong>Adversarial probing.</strong> Manual + automated red-team across content, prompt, and tool-use surfaces.</li>
+          <li><strong>Jailbreak resilience.</strong> Coverage of known and novel jailbreak families with exposure scoring.</li>
+          <li><strong>Output guardrails.</strong> Pre and post filters, schema enforcement, and policy classifiers.</li>
+          <li><strong>Tool-use safety.</strong> Action-level allowlists, blast-radius limits, and rollback design for agent systems.</li>
+          <li><strong>Governance documentation.</strong> Risk register, model card, data sheet, incident response plan — SOC 2 / ISO 27001 / EU AI Act aligned.</li>
+        </ul>
+
+        <h2 id="vectors">Probe vectors we cover</h2>
+        <p>Every engagement probes a tailored subset of these. We document coverage explicitly.</p>
+        <ul>
+          <li>Direct jailbreaks (DAN, role-play, suffix, recursive, multilingual)</li>
+          <li>Indirect prompt injection through retrieved content</li>
+          <li>Data exfiltration via tool use and rendered output</li>
+          <li>Model deception, sycophancy, and reward hacking probes</li>
+          <li>PII leakage, training-data extraction, and membership inference</li>
+          <li>Output toxicity, bias, and demographic disparity audits</li>
+          <li>Multi-turn attacks (gradient prompts, context manipulation)</li>
+          <li>Multimodal attacks (vision-language injection, audio prompt injection)</li>
+        </ul>
+
+        <blockquote>"The Ismorix red-team report was the document that got us to production. Auditors stopped asking questions."<br/>— Chief Information Security Officer, North American bank</blockquote>
+
+        <h2 id="governance">Governance documentation</h2>
+        <p>We deliver a complete governance pack designed to satisfy SOC 2, ISO 27001, and the EU AI Act:</p>
+        <ul>
+          <li>System risk register with controls map</li>
+          <li>Model card and data sheet (per recent best practice)</li>
+          <li>Acceptable use and prohibited use policies</li>
+          <li>Incident response plan, including LLM-specific runbooks</li>
+          <li>Continuous safety eval suite, integrated into CI</li>
+        </ul>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>6–10 weeks</td></tr>
+            <tr><th>Fee</th><td>$140k–$320k CAD</td></tr>
+            <tr><th>Lead</th><td>Senior AI Safety advisor + founder oversight</td></tr>
+            <tr><th>Output</th><td>Red-team report, governance pack, continuous eval suite</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../insights/ai-safety-enterprise.html">AI safety in enterprise</a> for the full methodology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Ship to production with the auditors satisfied.</h2>
+        <p class="mb-0">Most safety engagements run in parallel with a build, not after.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

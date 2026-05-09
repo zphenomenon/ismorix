@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Contact — Ismorix</title>
+<meta name="description" content="Start a project with Ismorix. We accept three engagements per quarter from Vancouver, BC." />
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<style>
+  .form { display: grid; gap: 18px; max-width: 620px; }
+  .form label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--text-mute); }
+  .form input, .form textarea, .form select {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font: 400 15px var(--font-body);
+    transition: border-color .15s ease, background .15s ease;
+    width: 100%;
+  }
+  .form input:focus, .form textarea:focus, .form select:focus {
+    outline: none;
+    border-color: var(--cyan);
+    background: rgba(0,212,255,0.04);
+  }
+  .form textarea { min-height: 140px; resize: vertical; }
+  .info-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+  @media (max-width: 900px) { .info-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .info-block { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,0.025); }
+  .info-block h4 { margin-bottom: 8px; }
+  .info-block .label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--text-mute); margin-bottom: 6px; }
+</style>
+</head>
+<body data-section="contact">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <span class="eyebrow"><span class="dot"></span>Get in touch</span>
+    <h1>Tell us about your project.</h1>
+    <p>We take three new engagements per quarter. The founder reads every inquiry personally and responds within two business days.</p>
+  </section>
+
+  <section class="section container">
+    <div class="info-grid">
+      <form class="form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent — we will respond within 2 business days';">
+        <label>Your name
+          <input type="text" required placeholder="Alex Chen" />
+        </label>
+        <label>Work email
+          <input type="email" required placeholder="alex@company.com" />
+        </label>
+        <label>Company
+          <input type="text" required placeholder="Northwind Health" />
+        </label>
+        <label>Engagement type
+          <select>
+            <option>AI strategy diagnostic (4 weeks)</option>
+            <option>LLM development (12–24 weeks)</option>
+            <option>Multi-agent system build (12–36 weeks)</option>
+            <option>Computer vision platform (12–28 weeks)</option>
+            <option>MLOps & inference platform (8–16 weeks)</option>
+            <option>Open-ended — let's scope it</option>
+          </select>
+        </label>
+        <label>Budget range
+          <select>
+            <option>$100k–$250k</option>
+            <option>$250k–$500k</option>
+            <option>$500k–$1M</option>
+            <option>$1M+</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>What are you trying to build?
+          <textarea required placeholder="A few sentences on the problem, the constraints, and where you are today."></textarea>
+        </label>
+        <button class="btn btn-primary btn-arrow" type="submit">Send to the founder</button>
+      </form>
+
+      <div>
+        <div class="info-block" style="margin-bottom:18px;">
+          <span class="label">Headquarters</span>
+          <h4>Vancouver, British Columbia 🇨🇦</h4>
+          <p class="mb-0">Mount Pleasant, Vancouver, BC</p>
+          <p class="mb-0 muted" style="font-size:13px;">By appointment only.</p>
+        </div>
+        <div class="info-block" style="margin-bottom:18px;">
+          <span class="label">Email</span>
+          <h4>hello@ismorix.example</h4>
+          <p class="mb-0 muted" style="font-size:13px;">Encrypted intake — PGP key on the security page.</p>
+        </div>
+        <div class="info-block" style="margin-bottom:18px;">
+          <span class="label">For media</span>
+          <h4>press@ismorix.example</h4>
+          <p class="mb-0 muted" style="font-size:13px;">Press kit and brand assets in the <a href="company/press.html">newsroom</a>.</p>
+        </div>
+        <div class="info-block">
+          <span class="label">Currently</span>
+          <h4>Accepting Q3 / 2026 engagements</h4>
+          <p class="mb-0 muted" style="font-size:13px;">2 of 3 slots remain. Earliest start: 12 weeks out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

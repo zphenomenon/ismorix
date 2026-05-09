@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Logistics dispatch RL — Case study — Ismorix</title>
+<meta name="description" content="$84M annual savings from learned dispatch policies. RL-trained dispatcher running 240k decisions / hour against a fleet of 14k drivers." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Logistics dispatch</div>
+    <span class="eyebrow"><span class="dot"></span>Logistics · 32 weeks · 2024</span>
+    <h1>$84M annual savings from learned dispatch policies.</h1>
+    <p>A continental logistics operator with a 14,000-driver fleet was running dispatch through a 20-year-old optimisation engine plus a wall of human dispatchers. We trained a reinforcement-learning policy that consistently outperformed the incumbent at the metrics that mattered to the P&L, then shipped it into production behind a careful canary.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">$84M</span><span class="label">annual savings</span></div>
+      <div class="stat"><span class="num">-11.4%</span><span class="label">empty miles</span></div>
+      <div class="stat"><span class="num">240k</span><span class="label">decisions / hour</span></div>
+      <div class="stat"><span class="num">+6.8%</span><span class="label">on-time delivery</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>The incumbent dispatcher minimised total miles. The metrics that actually moved the P&L — empty-mile percentage, on-time delivery, and driver retention — were not in the optimisation surface at all. Dispatchers worked around the system rather than with it, and the operator was paying for tools that fought their own incentives.</p>
+
+      <h2>The approach</h2>
+      <p>We treated dispatch as a sequential decision problem. Every assignment is an action; every driver, load, and weather event is state; the reward is a weighted combination of the metrics that move the P&L.</p>
+      <ul>
+        <li><strong>Simulator.</strong> The first ten weeks were spent building a fleet simulator calibrated against three years of historical data. The simulator matched real-world per-day P&L within 1.4% on holdout weeks.</li>
+        <li><strong>Policy.</strong> A graph neural network policy trained with PPO inside the simulator. Action space: pair driver to load, or hold. Reward: weighted P&L impact.</li>
+        <li><strong>Verifier.</strong> A constraint-solver layer enforces hours-of-service rules, customer SLAs, and certification mismatches. The policy proposes; the verifier disposes.</li>
+        <li><strong>Rollout.</strong> Six-week canary at one regional hub, then progressive rollout across the network, with an instant kill-switch back to the incumbent at every step.</li>
+      </ul>
+
+      <h2>Evaluation discipline</h2>
+      <p>The simulator was the eval surface. Every policy candidate ran 14,000 simulated days against a frozen scenario library that included extreme weather, hub outages, and demand spikes. Production rollout used switchback A/B at the hub level, with sequential testing for early stopping.</p>
+      <blockquote>"We expected a 4% gain. We got 11. The dispatchers became coaches instead of operators — and they preferred it."<br/>— SVP Operations</blockquote>
+
+      <h2>The outcome</h2>
+      <p>Eight months after full rollout, the operator reported $84M in annualised savings against the prior baseline, an 11.4% reduction in empty-mile percentage, and a 6.8 percentage-point gain in on-time delivery. Driver retention — a long-tail effect we did not measure directly — improved 4.1% over the same period.</p>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/agentmesh.html">AgentMesh</a> — verifier and rollback orchestration</li>
+        <li><a href="../products/sentinel.html">Sentinel</a> — production observability and switchback infrastructure</li>
+        <li>PyTorch · DGL · custom simulator on Ray</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="../insights/prototype-to-production.html">From prototype to production</a> for the rollout playbook this engagement followed.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Operations problem with sequential structure?</h2>
+        <p class="mb-0">RL is overkill 80% of the time, and the right tool the other 20%.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tier-1 bank fraud detection — Case study — Ismorix</title>
+<meta name="description" content="A 24-week engagement that cut tier-1 bank fraud losses by 41%. Multimodal anomaly detection deployed to ca-central-1 at 99.99% inference SLO." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Tier-1 bank fraud</div>
+    <span class="eyebrow"><span class="dot"></span>Financial services · 24 weeks · 2024</span>
+    <h1>Cut tier-1 bank fraud losses 41% in two quarters.</h1>
+    <p>A North American tier-1 bank was losing nine figures a year to coordinated fraud across card, ACH, and wire. Their existing systems were rules-based, three vendors deep, and seven seconds slower than the threat. We replaced the stack with a unified multimodal anomaly model deployed inside their sovereign perimeter.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">-41%</span><span class="label">fraud losses Q1→Q3</span></div>
+      <div class="stat"><span class="num">11ms</span><span class="label">p95 inference</span></div>
+      <div class="stat"><span class="num">99.99%</span><span class="label">availability</span></div>
+      <div class="stat"><span class="num">-58%</span><span class="label">false positives</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>Three years of M&A had left the fraud team with three production scoring services and twelve different rule engines. Coordinating an investigation across them took analysts an average of 42 minutes per case. Sophisticated fraud rings exploited the seams: synthetic identities created in one channel were laundered through another, and the systems never shared signal.</p>
+      <p>The mandate was straightforward: one model, one feature plane, sub-50ms scoring across all channels, deployed inside ca-central-1 with the same controls as the core banking ledger.</p>
+
+      <h2>The approach</h2>
+      <p>We started with a four-week diagnostic. By week four we had a written architecture memo, an evaluation surface designed against six months of historical incidents, and a green-amber-red read of every existing component.</p>
+      <p>The build broke into four streams running in parallel:</p>
+      <ul>
+        <li><strong>Feature plane.</strong> A unified feature store fed by SignalFlow. Every signal — geolocation, device, behavioural, network, identity — landed in one columnar plane with versioned definitions.</li>
+        <li><strong>Model.</strong> A custom transformer-based anomaly model with channel-specific heads and a shared backbone. Trained on three years of labelled history with a synthetic adversarial augmentation loop.</li>
+        <li><strong>Inference.</strong> A two-stage cascade: a 12M-parameter screen running at 4ms p95 sends 3% of traffic to a 240M-parameter scorer. The full mesh runs on Triton in two ca-central-1 availability zones.</li>
+        <li><strong>Operator surface.</strong> A new investigator UI built on Sentinel traces. Cross-channel context surfaces in one view; the average case-resolution time fell from 42 to 9 minutes.</li>
+      </ul>
+
+      <div class="mockup" style="margin: 28px 0;">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">aurora-fraud / ops · live</span></div>
+        <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="220" fill="#06090f"/>
+          <text x="20" y="32" fill="#fff" font-family="Space Grotesk" font-size="14" font-weight="600">aurora-fraud · live decisions</text>
+          <g font-family="JetBrains Mono" font-size="11">
+            <text x="20" y="62" fill="#5d6a85">14:22:01.341</text><text x="120" y="62" fill="#cdd5e6">card · txn 3a91 · $2,140.00 · MTL</text><text x="660" y="62" text-anchor="end" fill="#b6ff00">ALLOW · 0.04</text>
+            <text x="20" y="82" fill="#5d6a85">14:22:01.348</text><text x="120" y="82" fill="#cdd5e6">wire · req 8c12 · $48,200.00 · TOR</text><text x="660" y="82" text-anchor="end" fill="#ffb84d">REVIEW · 0.41</text>
+            <text x="20" y="102" fill="#5d6a85">14:22:01.355</text><text x="120" y="102" fill="#cdd5e6">ach · pay 1f4b · $640.18 · CGY</text><text x="660" y="102" text-anchor="end" fill="#b6ff00">ALLOW · 0.02</text>
+            <text x="20" y="122" fill="#5d6a85">14:22:01.362</text><text x="120" y="122" fill="#cdd5e6">card · txn 9d22 · $4,420.00 · YYZ</text><text x="660" y="122" text-anchor="end" fill="#ff5d8f">BLOCK · 0.92</text>
+            <text x="20" y="142" fill="#5d6a85">14:22:01.371</text><text x="120" y="142" fill="#cdd5e6">card · txn 2e80 · $84.50 · YVR</text><text x="660" y="142" text-anchor="end" fill="#b6ff00">ALLOW · 0.01</text>
+            <text x="20" y="162" fill="#5d6a85">14:22:01.378</text><text x="120" y="162" fill="#cdd5e6">wire · req 5b71 · $210,000 · YOW</text><text x="660" y="162" text-anchor="end" fill="#ff5d8f">BLOCK · 0.96</text>
+            <text x="20" y="182" fill="#5d6a85">14:22:01.385</text><text x="120" y="182" fill="#cdd5e6">ach · pay 7f23 · $1,940.00 · MTL</text><text x="660" y="182" text-anchor="end" fill="#b6ff00">ALLOW · 0.05</text>
+          </g>
+        </svg>
+      </div>
+
+      <h2>The outcome</h2>
+      <p>Two quarters after the cutover, the bank reported a 41% reduction in confirmed fraud losses against its prior twelve-month baseline. False positives — the metric the consumer-experience team actually cares about — fell 58%. The investigator productivity gain alone justified the build.</p>
+      <p>The system has been in production for 14 months with zero unplanned downtime. We continue to operate it under a Stewardship engagement, with quarterly model retrains and a continuous adversarial eval suite that runs against shadow traffic.</p>
+
+      <blockquote>"This is the only AI engagement in our company's history that came in on schedule, on budget, and ahead of the metric we set."<br/>— Chief Risk Officer</blockquote>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/signalflow.html">SignalFlow</a> — unified feature plane</li>
+        <li><a href="../products/neuralforge.html">NeuralForge</a> — model training and distillation</li>
+        <li><a href="../products/sentinel.html">Sentinel</a> — production observability and operator UI</li>
+        <li>Triton Inference Server on H100s in ca-central-1</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="logistics-routing.html">Logistics dispatch RL</a> and <a href="document-intelligence.html">Federal document intelligence</a> for two more sovereign-deployment engagements.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Working on something similar?</h2>
+        <p class="mb-0">Most fraud engagements start with a four-week diagnostic.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

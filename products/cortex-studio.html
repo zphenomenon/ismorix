@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cortex Studio — Prompt IDE — Ismorix</title>
+<meta name="description" content="Cortex Studio is the prompt IDE for serious engineering teams. Versioning, A/B, eval-as-code, and PR-driven workflow." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>Cortex Studio</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow lime"><span class="dot"></span>Prompt IDE</span>
+        <h1>Cortex Studio.</h1>
+        <p class="lead">The prompt IDE built for engineering teams that treat prompts as production software. Versioning, A/B, eval-as-code, and a PR-driven workflow that integrates with your existing CI.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">cortex / prompts / refund-classifier / v14</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="440" fill="#06090f"/>
+          <!-- file tree -->
+          <rect x="0" y="0" width="160" height="440" fill="#080b15"/>
+          <line x1="160" y1="0" x2="160" y2="440" stroke="rgba(255,255,255,0.06)"/>
+          <text x="14" y="26" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">PROMPTS</text>
+          <g font-family="JetBrains Mono" font-size="11" fill="#cdd5e6">
+            <text x="14" y="52">▸ classify/</text>
+            <text x="14" y="74">▾ refund/</text>
+            <text x="28" y="94" fill="#00d4ff">  classifier.txt</text>
+            <text x="28" y="114">  router.txt</text>
+            <text x="28" y="134">  fallback.txt</text>
+            <text x="14" y="156">▸ summarise/</text>
+            <text x="14" y="176">▸ extract/</text>
+            <text x="14" y="196">▸ reply/</text>
+          </g>
+          <text x="14" y="246" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">EVALS</text>
+          <g font-family="JetBrains Mono" font-size="11" fill="#cdd5e6">
+            <text x="14" y="270">refund.eval.yaml</text>
+            <text x="14" y="290">router.eval.yaml</text>
+            <text x="14" y="310">safety.eval.yaml</text>
+          </g>
+
+          <!-- editor -->
+          <text x="180" y="26" fill="#5d6a85" font-family="JetBrains Mono" font-size="11">refund/classifier.txt · v14 · diff vs v13</text>
+          <g font-family="JetBrains Mono" font-size="11">
+            <text x="180" y="56" fill="#5d6a85">  1</text><text x="210" y="56" fill="#cdd5e6">You are a refund triage classifier.</text>
+            <text x="180" y="74" fill="#5d6a85">  2</text><text x="210" y="74" fill="#cdd5e6">Classify each ticket into: REFUND, KEEP, ESCALATE.</text>
+            <text x="180" y="92" fill="#5d6a85">  3</text>
+            <rect x="200" y="100" width="464" height="18" fill="rgba(255,93,143,0.1)"/>
+            <text x="180" y="114" fill="#ff5d8f">- 4</text><text x="210" y="114" fill="#ff8fad">Always pick KEEP when in doubt.</text>
+            <rect x="200" y="120" width="464" height="36" fill="rgba(182,255,0,0.06)"/>
+            <text x="180" y="134" fill="#b6ff00">+ 4</text><text x="210" y="134" fill="#d4ff66">When the policy text in &lt;policy&gt; is ambiguous, output</text>
+            <text x="180" y="152" fill="#b6ff00">+ 5</text><text x="210" y="152" fill="#d4ff66">ESCALATE rather than guessing.</text>
+            <text x="180" y="172" fill="#5d6a85">  6</text>
+            <text x="180" y="190" fill="#5d6a85">  7</text><text x="210" y="190" fill="#cdd5e6">&lt;policy&gt;{{policy}}&lt;/policy&gt;</text>
+            <text x="180" y="208" fill="#5d6a85">  8</text><text x="210" y="208" fill="#cdd5e6">&lt;ticket&gt;{{ticket}}&lt;/ticket&gt;</text>
+            <text x="180" y="226" fill="#5d6a85">  9</text>
+            <text x="180" y="244" fill="#5d6a85"> 10</text><text x="210" y="244" fill="#cdd5e6">Output JSON: { "decision": "...", "reason": "..." }</text>
+          </g>
+
+          <!-- eval bar -->
+          <g transform="translate(180,280)">
+            <rect width="500" height="140" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">EVAL · refund.eval.yaml · 312 cases · v14 vs v13</text>
+            <g font-family="JetBrains Mono" font-size="11">
+              <text x="14" y="50" fill="#cdd5e6">accuracy</text>
+              <text x="240" y="50" fill="#5d6a85" text-anchor="end">0.918</text>
+              <text x="320" y="50" fill="#cdd5e6" text-anchor="end">→</text>
+              <text x="380" y="50" fill="#b6ff00" text-anchor="end">0.943 ▲ +2.5pp</text>
+
+              <text x="14" y="74" fill="#cdd5e6">escalation_recall</text>
+              <text x="240" y="74" fill="#5d6a85" text-anchor="end">0.674</text>
+              <text x="320" y="74" fill="#cdd5e6" text-anchor="end">→</text>
+              <text x="380" y="74" fill="#b6ff00" text-anchor="end">0.872 ▲ +19.8pp</text>
+
+              <text x="14" y="98" fill="#cdd5e6">cost / 1k req</text>
+              <text x="240" y="98" fill="#5d6a85" text-anchor="end">$0.084</text>
+              <text x="320" y="98" fill="#cdd5e6" text-anchor="end">→</text>
+              <text x="380" y="98" fill="#b6ff00" text-anchor="end">$0.082 ▼</text>
+
+              <text x="14" y="122" fill="#cdd5e6">latency p95</text>
+              <text x="240" y="122" fill="#5d6a85" text-anchor="end">142ms</text>
+              <text x="320" y="122" fill="#cdd5e6" text-anchor="end">→</text>
+              <text x="380" y="122" fill="#cdd5e6" text-anchor="end">144ms ◆</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Git-native</h3>
+        <p>Prompts live in your repository as plain files. Edits become PRs. Reviews look like any other code review. No magic.</p>
+      </div>
+      <div class="card violet">
+        <h3>Eval-as-code</h3>
+        <p>Eval suites are YAML files in your repo. They run on every PR. Failing evals block merge — your CI, your rules.</p>
+      </div>
+      <div class="card lime">
+        <h3>A/B in production</h3>
+        <p>Promote a candidate to a percentage of traffic. Compare against the incumbent on quality, cost, and latency. Roll back in one click.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Storage</th><td>Your git repository · no vendor lock-in</td></tr>
+        <tr><th>CI</th><td>GitHub Actions · GitLab · CircleCI · Buildkite</td></tr>
+        <tr><th>Models</th><td>Any model with an HTTP endpoint</td></tr>
+        <tr><th>Pricing</th><td>From $480 / seat / month · Enterprise volume from 50 seats</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Treat prompts like production code.</h2>
+        <p class="mb-0">Free 30-day evaluation, no credit card.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

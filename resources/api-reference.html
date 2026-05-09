@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>API reference — Resources — Ismorix</title>
+<meta name="description" content="HTTP and SDK references for the Ismorix product suite, with worked examples." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span>Resources<span class="sep">/</span>API reference</div>
+    <span class="eyebrow lime"><span class="dot"></span>API reference</span>
+    <h1>One API surface, eight products.</h1>
+    <p>All Ismorix products share a common control plane, so a single SDK and a single auth model cover the whole suite.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>Authentication</h2>
+      <p>Every request is authenticated with a tenant-scoped API key. Keys are issued through the Ismorix control plane and rotate every 90 days by default.</p>
+      <pre><code>curl https://api.ismorix.ai/v1/agentmesh/runs \
+  -H "Authorization: Bearer $ISMORIX_API_KEY" \
+  -H "X-Ismorix-Tenant: aurora-prod"</code></pre>
+
+      <h2>SDKs</h2>
+      <pre><code>pip install ismorix
+npm install @ismorix/sdk
+go get github.com/ismorix/ismorix-go
+cargo add ismorix</code></pre>
+
+      <h2>AgentMesh — start a run</h2>
+      <pre><code>POST /v1/agentmesh/runs
+Content-Type: application/json
+
+{
+  "graph": "aurora-3",
+  "input": { "query": "Summarise yesterday's incident.", "user_id": "u_8f3c" },
+  "trace": true
+}
+
+200 OK
+{
+  "run_id": "run_8f3c2a",
+  "status": "completed",
+  "output": { "summary": "...", "citations": [...] },
+  "trace_url": "https://sentinel.ismorix.ai/traces/run_8f3c2a"
+}</code></pre>
+
+      <h2>NeuralForge — submit a training job</h2>
+      <pre><code>POST /v1/neuralforge/jobs
+{
+  "name": "aurora-3-sft-024",
+  "base": "aurora-3-base",
+  "dataset": "datasets/aurora/sft-2026-04",
+  "hyperparams": { "lr": 1e-5, "epochs": 3, "context": 8192 },
+  "compute": { "gpu": "h200", "count": 8, "region": "ca-central-1" }
+}</code></pre>
+
+      <h2>Sentinel — query traces</h2>
+      <pre><code>POST /v1/sentinel/traces.query
+{
+  "tenant": "aurora-prod",
+  "filter": { "agent": "writer/2.3", "verifier_failed": true },
+  "since": "2026-04-22T00:00:00Z",
+  "limit": 50
+}</code></pre>
+
+      <h2>SignalFlow — register a pipeline</h2>
+      <pre><code>POST /v1/signalflow/pipelines
+{
+  "name": "docs-ingest",
+  "source": { "type": "s3", "bucket": "corpus-2026" },
+  "stages": [
+    { "op": "parse.pdf", "version": "v3.1" },
+    { "op": "chunk.semantic", "size": 512 },
+    { "op": "embed", "model": "bge-large@v1.5" }
+  ],
+  "sink": { "type": "qdrant", "collection": "docs" }
+}</code></pre>
+
+      <h2>Voxel — submit a study</h2>
+      <pre><code>POST /v1/voxel/studies
+Content-Type: application/dicom
+
+# DICOM bytes in body
+# returns:
+{
+  "study_id": "ct-chest-1182",
+  "findings": [
+    { "label": "nodule", "confidence": 0.86, "location": "RUL", "size_mm": 7 }
+  ],
+  "lineage": { "model": "ct-chest@v7", "weights": "f1c2..." }
+}</code></pre>
+
+      <h2>Errors</h2>
+      <pre><code>{
+  "error": {
+    "code": "verifier_failed",
+    "message": "writer/2.3 output failed schema check",
+    "details": { "missing": ["citations"], "trace_url": "..." }
+  }
+}</code></pre>
+
+      <h2>Rate limits</h2>
+      <p>Self-serve plans: 1,000 req/min per tenant. Enterprise plans: configured per contract. All limits are visible in the response headers (<code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>).</p>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Retail demand forecasting — Case study — Ismorix</title>
+<meta name="description" content="Hierarchical demand forecasting across 1,800 stores and 220k SKUs. 28% reduction in stock-outs through Black Friday." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Retail forecasting</div>
+    <span class="eyebrow violet"><span class="dot"></span>Retail · 20 weeks · 2024</span>
+    <h1>Demand forecasting that survived the holiday peak.</h1>
+    <p>A national specialty retailer running 1,800 stores and 220,000 SKUs was burning through inventory in some regions and starving stores in others. Their forecasting was a tangle of spreadsheets and a 12-year-old SAP module. We replaced the forecasting layer with a hierarchical model that ships forecasts to merchandising every six hours.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">-28%</span><span class="label">stock-outs (Q4 peak)</span></div>
+      <div class="stat"><span class="num">+$112M</span><span class="label">margin (annualised)</span></div>
+      <div class="stat"><span class="num">220k</span><span class="label">SKUs forecasted</span></div>
+      <div class="stat"><span class="num">6h</span><span class="label">refresh cadence</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>The retailer had three forecasting systems running in parallel and each merchandiser preferred their own. None handled cannibalisation between SKUs, none accounted for store-level promotions, and none survived contact with a holiday peak. Inventory cost the chain north of $400M a year — a figure that made the executive team willing to take a serious swing at a model.</p>
+
+      <h2>The approach</h2>
+      <ul>
+        <li><strong>Hierarchy.</strong> A reconciled hierarchical forecast across SKU × store × week, with reconciliation up to category × region × month. We used MinT-style reconciliation to keep the bottom-up forecasts consistent with category-level constraints.</li>
+        <li><strong>Models.</strong> A backbone temporal-fusion transformer for the long tail, plus a domain-specific gradient boosted tree for the long-tail SKUs the transformer over-smooths. The two are combined by a learned weighted blend per SKU class.</li>
+        <li><strong>Promotions.</strong> A separate uplift model trained on three years of campaign history. The merchandising team uploads a planned promotion; the forecast updates within 30 minutes.</li>
+        <li><strong>Cannibalisation.</strong> A graph neural network over the SKU-substitution graph corrects sibling-SKU forecasts when a focal SKU is promoted.</li>
+      </ul>
+
+      <h2>Evaluation discipline</h2>
+      <p>We evaluated against three years of held-out data plus two simulated holiday peaks. Every release was scored on weighted MAPE, stock-out rate at simulated inventory levels, and margin impact at the store-week level. Eval-as-code in Cortex Studio gated every PR.</p>
+      <blockquote>"This is the first forecasting system at our company that the merchandising team and the supply chain team both trust."<br/>— Chief Merchandising Officer</blockquote>
+
+      <h2>The outcome</h2>
+      <p>The system shipped 11 weeks before peak. Across the holiday quarter, stock-outs at the store level fell 28% versus the prior year baseline. Annualised margin impact was independently audited at $112M. The retailer extended the engagement into a Stewardship contract that includes biannual model retrains and a continuous evaluation suite.</p>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/signalflow.html">SignalFlow</a> — feature pipeline at SKU × store × hour granularity</li>
+        <li><a href="../products/neuralforge.html">NeuralForge</a> — training and reconciliation</li>
+        <li><a href="../products/pulse.html">Pulse</a> — real-time analytics on forecast accuracy and revenue impact</li>
+        <li>PyTorch Lightning · LightGBM · DGL</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="../services/data-engineering.html">Data & retrieval engineering</a> for our broader approach to feature engineering at retail scale.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Forecasting that holds up at peak.</h2>
+        <p class="mb-0">Most engagements run between 16 and 24 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

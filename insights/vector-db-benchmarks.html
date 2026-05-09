@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vector database benchmarks 2026 — Insights — Ismorix</title>
+<meta name="description" content="An honest comparison of LanceDB, Qdrant, Vespa, and pgvector at three scales. Methodology, numbers, and recommendations." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>Vector DB benchmarks</div>
+    <span class="eyebrow lime"><span class="dot"></span>Benchmarks</span>
+    <div class="article-meta">
+      <span>Jan 2026</span><span class="dot"></span>
+      <span>9 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>Vector database benchmarks 2026.</h1>
+    <p>An honest comparison of four production-grade vector stores at three scales. Methodology, numbers, and recommendations.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>Methodology</h2>
+      <p>We benchmarked LanceDB, Qdrant, Vespa, and pgvector on a synthetic 1024-dimension dataset at three scales: 10M, 100M, and 1B records. All systems were tuned by an engineer familiar with each, given identical hardware (a 16-vCPU node with 256 GB RAM and gp3 storage), and evaluated on the same workload mix.</p>
+      <p>Workload: 70% nearest-neighbour reads, 20% hybrid (vector + structured filter), 10% writes. We measured p50/p95/p99 latency, recall@10, and steady-state CPU and memory consumption. Each system was warmed up for 10 minutes before measurement and run for 30 minutes under load.</p>
+
+      <h2>Results — 10M records</h2>
+      <table class="specs">
+        <thead><tr><th>Engine</th><th>p95 read (ms)</th><th>recall@10</th><th>RAM (GB)</th><th>note</th></tr></thead>
+        <tbody>
+          <tr><td>LanceDB</td><td style="text-align:right;">8</td><td style="text-align:right;">0.972</td><td style="text-align:right;">14</td><td>Best at this scale</td></tr>
+          <tr><td>Qdrant</td><td style="text-align:right;">11</td><td style="text-align:right;">0.968</td><td style="text-align:right;">19</td><td>Excellent ergonomics</td></tr>
+          <tr><td>Vespa</td><td style="text-align:right;">14</td><td style="text-align:right;">0.971</td><td style="text-align:right;">22</td><td>Heavyweight at this size</td></tr>
+          <tr><td>pgvector</td><td style="text-align:right;">22</td><td style="text-align:right;">0.948</td><td style="text-align:right;">11</td><td>Honest at this scale</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Results — 100M records</h2>
+      <table class="specs">
+        <thead><tr><th>Engine</th><th>p95 read (ms)</th><th>recall@10</th><th>RAM (GB)</th><th>note</th></tr></thead>
+        <tbody>
+          <tr><td>LanceDB</td><td style="text-align:right;">22</td><td style="text-align:right;">0.961</td><td style="text-align:right;">68</td><td>Holds up</td></tr>
+          <tr><td>Qdrant</td><td style="text-align:right;">28</td><td style="text-align:right;">0.957</td><td style="text-align:right;">94</td><td>Holds up</td></tr>
+          <tr><td>Vespa</td><td style="text-align:right;">24</td><td style="text-align:right;">0.969</td><td style="text-align:right;">112</td><td>Hits its stride</td></tr>
+          <tr><td>pgvector</td><td style="text-align:right;">86</td><td style="text-align:right;">0.922</td><td style="text-align:right;">42</td><td>Recall starts to slip</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Results — 1B records</h2>
+      <table class="specs">
+        <thead><tr><th>Engine</th><th>p95 read (ms)</th><th>recall@10</th><th>RAM (GB)</th><th>note</th></tr></thead>
+        <tbody>
+          <tr><td>LanceDB</td><td style="text-align:right;">48</td><td style="text-align:right;">0.940</td><td style="text-align:right;">214</td><td>Strong</td></tr>
+          <tr><td>Qdrant</td><td style="text-align:right;">62</td><td style="text-align:right;">0.932</td><td style="text-align:right;">298</td><td>Strong; needs tuning</td></tr>
+          <tr><td>Vespa</td><td style="text-align:right;">38</td><td style="text-align:right;">0.961</td><td style="text-align:right;">412</td><td>Best at this scale</td></tr>
+          <tr><td>pgvector</td><td style="text-align:right;">240</td><td style="text-align:right;">0.864</td><td style="text-align:right;">156</td><td>Out of its depth</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Recommendations</h2>
+      <ul>
+        <li><strong>Under 50M records:</strong> LanceDB. Excellent ergonomics, low operational overhead, very fast.</li>
+        <li><strong>50M–500M records:</strong> Qdrant or LanceDB depending on whether you need hosted infra. Both are solid.</li>
+        <li><strong>500M+ records:</strong> Vespa, every time. The operational complexity is real but it is the only system that holds up at the top scale.</li>
+        <li><strong>Already on Postgres at small scale and want simplicity:</strong> pgvector is fine until ~10M records. Above that, plan a migration.</li>
+      </ul>
+
+      <h2>The numbers caveat</h2>
+      <p>These are our numbers, on our hardware, on our workload. Your mileage will vary — embedding dimension, recall target, filter selectivity, write rate, and query mix all shift the picture. Treat this as a starting hypothesis, not a final answer. We re-run this benchmark every six months and the picture changes faster than you'd think.</p>
+
+      <p>For the broader retrieval picture, see <a href="rag-patterns-that-scale.html">RAG patterns that scale</a>.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Pick the right index for your scale.</h2>
+        <p class="mb-0">A short engagement can save you a long migration.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

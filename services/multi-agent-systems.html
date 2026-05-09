@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Multi-Agent Systems — Services — Ismorix</title>
+<meta name="description" content="Production-grade multi-agent systems: routers, retrievers, reasoners, verifiers, writers — wired together with typed contracts and rollback." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>Multi-Agent Systems</div>
+    <span class="eyebrow lime"><span class="dot"></span>Multi-Agent Systems · 12–36 weeks</span>
+    <h1>Agent meshes that survive contact with reality.</h1>
+    <p>Most agent demos fall apart in production for the same five reasons: untyped contracts, untraced state, unbounded retries, unverified outputs, and unrolled-back failures. We design around each one from the first commit.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#what">What we build</a></li>
+          <li><a href="#five">The five-layer reference</a></li>
+          <li><a href="#guarantees">Production guarantees</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="what">What we build</h2>
+        <p>An Ismorix agent system is not a single LLM call wrapped in a loop. It is a deliberate mesh of small, single-purpose agents — each with a typed input contract, a verified output contract, and a known fallback when it fails.</p>
+        <ul>
+          <li><strong>Routers</strong> that pick the right downstream agent (and the right model size) per request.</li>
+          <li><strong>Retrievers</strong> with hybrid lexical + semantic + structured retrieval.</li>
+          <li><strong>Reasoners</strong> at multiple parameter sizes, used in cascade.</li>
+          <li><strong>Verifiers</strong> that score outputs and trigger remediation paths.</li>
+          <li><strong>Writers</strong> that emit final artefacts in audited, schema-conformant form.</li>
+        </ul>
+
+        <h2 id="five">The five-layer reference architecture</h2>
+        <ol>
+          <li><strong>Contracts.</strong> Every agent boundary is a typed schema with explicit pre/postconditions. Violations are first-class events.</li>
+          <li><strong>Routing.</strong> Cost-aware policy that picks the smallest model that passes the verifier.</li>
+          <li><strong>State.</strong> Append-only event log per session. State is a function of the log, not vice versa.</li>
+          <li><strong>Verification.</strong> Output checks at every boundary — schema, semantic, safety, business-rule.</li>
+          <li><strong>Rollback.</strong> Every action is reversible at the contract level, or it is not allowed.</li>
+        </ol>
+
+        <h2 id="guarantees">What we guarantee in production</h2>
+        <ul>
+          <li>p95 end-to-end latency budget you set at design time — and we hold to.</li>
+          <li>Full traceability: every output is reproducible from the event log.</li>
+          <li>Cost attribution per request, per agent, per model size.</li>
+          <li>Rollback at the contract boundary on verifier failure.</li>
+          <li>Continuous evaluation suite running in shadow against production traffic.</li>
+        </ul>
+
+        <blockquote>"The day we replaced our home-grown loop with the Ismorix mesh, our incident rate dropped by 78%. The trace view alone paid for the engagement."<br/>— VP Platform, B2B SaaS unicorn</blockquote>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>12–36 weeks</td></tr>
+            <tr><th>Fee</th><td>$380k–$1.6M CAD</td></tr>
+            <tr><th>Stack</th><td>Built on <a href="../products/agentmesh.html">AgentMesh</a> · Python · Rust event plane · OTEL</td></tr>
+            <tr><th>Deliverables</th><td>Agent specifications, contracts, event log schema, observability dashboards, runbooks</td></tr>
+            <tr><th>Ownership</th><td>You own the code; AgentMesh is licensed</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See the <a href="../insights/modern-agent-stack.html">Modern Agent Stack</a> for our long-form take on this architecture, and <a href="../products/agentmesh.html">AgentMesh</a> for the runtime that powers it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Stop debugging agent loops.</h2>
+        <p class="mb-0">Build an agent system you can trace, version, and trust.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

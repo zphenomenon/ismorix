@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NeuralForge — End-to-end LLM development — Ismorix</title>
+<meta name="description" content="NeuralForge is an end-to-end LLM development platform: dataset curation, training, evaluation, and deploy. Built by Ismorix, used by frontier teams." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>NeuralForge</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Training platform</span>
+        <h1>NeuralForge.</h1>
+        <p class="lead">End-to-end LLM development on infrastructure you own. From a dirty corpus to a quantised production model in one platform — the same one Ismorix uses for client work.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">neuralforge / runs / aurora-3-sft-024</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="nf-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#00d4ff" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="nf-area2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7c3aed" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="700" height="440" fill="#06090f"/>
+          <!-- header -->
+          <text x="20" y="32" fill="#fff" font-family="Space Grotesk" font-size="15" font-weight="600">aurora-3-sft-024</text>
+          <text x="20" y="50" fill="#5d6a85" font-family="JetBrains Mono" font-size="11">8x H200 · 1.4M tokens/sec · step 14,220 / 32,000</text>
+          <rect x="540" y="20" width="140" height="32" rx="6" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.3)"/>
+          <circle cx="556" cy="36" r="4" fill="#00d4ff"/>
+          <text x="568" y="40" fill="#cdf3ff" font-family="JetBrains Mono" font-size="11">RUNNING · 14h 22m</text>
+
+          <!-- chart 1: train loss -->
+          <text x="20" y="92" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">TRAIN LOSS</text>
+          <text x="20" y="112" fill="#fff" font-family="Space Grotesk" font-size="20" font-weight="600">1.842</text>
+          <g transform="translate(20,130)">
+            <path d="M0 60 L20 56 L40 50 L60 46 L80 42 L100 38 L120 34 L140 30 L160 26 L180 24 L200 22 L220 20 L240 19 L260 18 L280 17 L300 16 L320 16 L320 80 L0 80 Z" fill="url(#nf-area)"/>
+            <path d="M0 60 L20 56 L40 50 L60 46 L80 42 L100 38 L120 34 L140 30 L160 26 L180 24 L200 22 L220 20 L240 19 L260 18 L280 17 L300 16 L320 16" fill="none" stroke="#00d4ff" stroke-width="1.6"/>
+          </g>
+
+          <!-- chart 2: eval -->
+          <text x="380" y="92" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">EVAL · DOMAIN BENCH</text>
+          <text x="380" y="112" fill="#fff" font-family="Space Grotesk" font-size="20" font-weight="600">0.873</text>
+          <g transform="translate(380,130)">
+            <path d="M0 70 L20 64 L40 58 L60 50 L80 45 L100 40 L120 34 L140 30 L160 26 L180 22 L200 19 L220 17 L240 15 L260 14 L280 13 L300 12 L300 80 L0 80 Z" fill="url(#nf-area2)"/>
+            <path d="M0 70 L20 64 L40 58 L60 50 L80 45 L100 40 L120 34 L140 30 L160 26 L180 22 L200 19 L220 17 L240 15 L260 14 L280 13 L300 12" fill="none" stroke="#7c3aed" stroke-width="1.6"/>
+          </g>
+
+          <!-- bottom panels -->
+          <g transform="translate(20,250)">
+            <rect width="200" height="160" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">DATA MIX</text>
+            <rect x="14" y="40" width="172" height="14" rx="3" fill="#0d1426"/>
+            <rect x="14" y="40" width="80" height="14" rx="3" fill="#00d4ff"/>
+            <rect x="94" y="40" width="50" height="14" rx="3" fill="#7c3aed"/>
+            <rect x="144" y="40" width="32" height="14" rx="3" fill="#b6ff00"/>
+            <text x="14" y="78" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">domain / 47%</text>
+            <text x="14" y="98" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">general / 29%</text>
+            <text x="14" y="118" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">code / 19%</text>
+            <text x="14" y="138" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">synth / 5%</text>
+          </g>
+          <g transform="translate(240,250)">
+            <rect width="200" height="160" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">GPU UTILISATION</text>
+            <text x="14" y="58" fill="#fff" font-family="Space Grotesk" font-size="22" font-weight="600">94.2%</text>
+            <text x="14" y="78" fill="#b6ff00" font-family="JetBrains Mono" font-size="11">▲ 0.4pp vs 1h</text>
+            <g transform="translate(14,98)">
+              <rect x="0" y="0" width="20" height="40" fill="#00d4ff"/>
+              <rect x="24" y="4" width="20" height="36" fill="#00d4ff"/>
+              <rect x="48" y="2" width="20" height="38" fill="#00d4ff"/>
+              <rect x="72" y="6" width="20" height="34" fill="#00d4ff"/>
+              <rect x="96" y="0" width="20" height="40" fill="#00d4ff"/>
+              <rect x="120" y="3" width="20" height="37" fill="#00d4ff"/>
+              <rect x="144" y="2" width="20" height="38" fill="#00d4ff"/>
+            </g>
+          </g>
+          <g transform="translate(460,250)">
+            <rect width="220" height="160" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">BENCH SUITE · LIVE</text>
+            <g font-family="JetBrains Mono" font-size="11" fill="#cdd5e6">
+              <text x="14" y="50">domain-mc</text><text x="206" y="50" text-anchor="end" fill="#b6ff00">0.871 ▲</text>
+              <text x="14" y="72">truthfulqa</text><text x="206" y="72" text-anchor="end" fill="#b6ff00">0.654 ▲</text>
+              <text x="14" y="94">gsm8k</text><text x="206" y="94" text-anchor="end" fill="#b6ff00">0.842 ▲</text>
+              <text x="14" y="116">redteam</text><text x="206" y="116" text-anchor="end" fill="#ffb84d">0.923 ◆</text>
+              <text x="14" y="138">refusal</text><text x="206" y="138" text-anchor="end" fill="#b6ff00">0.989 ▲</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>What's inside</span>
+      <h2>Everything you need to ship an LLM. Nothing you don't.</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Dataset curation</h3>
+        <p>Deduplication, contamination scrubbing, mixture optimisation, synthetic generation. With provenance tracked at every step.</p>
+      </div>
+      <div class="card violet">
+        <h3>Training</h3>
+        <p>From 1B continued-pretrain to 70B SFT and RLHF. Multi-node, fault-tolerant, with checkpoint streaming to cold storage.</p>
+      </div>
+      <div class="card lime">
+        <h3>Evaluation</h3>
+        <p>Built-in eval harness for held-out, adversarial, and behavioural suites. Eval-as-code with PR gating.</p>
+      </div>
+      <div class="card violet">
+        <h3>Distillation & quantisation</h3>
+        <p>Shrink a 70B teacher into a 7B student that runs on a single A100. Per-task int4/int8 calibration.</p>
+      </div>
+      <div class="card lime">
+        <h3>Serving</h3>
+        <p>One-click deploy to vLLM, TensorRT-LLM, or Triton. Blue/green rollouts and shadow eval against prior model.</p>
+      </div>
+      <div class="card">
+        <h3>Lineage & audit</h3>
+        <p>Full lineage from raw datum to deployed weight. Reproducible, exportable, audit-ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Deployment</th><td>Self-managed (Helm chart) or fully managed in your VPC</td></tr>
+        <tr><th>Cloud</th><td>AWS · GCP · Azure · sovereign Canadian regions</td></tr>
+        <tr><th>Compute</th><td>NVIDIA H100/H200/B200 · AMD MI300X · TPU v5p</td></tr>
+        <tr><th>Compliance</th><td>SOC 2 Type II · ISO 27001 · PHIPA-aligned</td></tr>
+        <tr><th>Pricing</th><td>From $2,400 / month self-serve · Enterprise from $14k / month</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>30-day evaluation, on your data.</h2>
+        <p class="mb-0">The founder runs the kickoff personally.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI safety in enterprise — Insights — Ismorix</title>
+<meta name="description" content="What enterprise AI safety actually looks like in practice. The threat model, the controls, and the audit pack our regulated clients require." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>AI safety in enterprise</div>
+    <span class="eyebrow"><span class="dot"></span>Safety</span>
+    <div class="article-meta">
+      <span>Dec 2025</span><span class="dot"></span>
+      <span>13 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>AI safety in enterprise.</h1>
+    <p>What enterprise AI safety actually looks like in practice. The threat model, the controls, and the audit pack our regulated clients require.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>What enterprise safety is — and isn't</h2>
+      <p>Enterprise AI safety is not the same conversation as frontier-lab AI safety. Frontier safety is about novel capabilities and existential risk. Enterprise safety is about a much more concrete set of failure modes: data leakage, prompt injection, regulatory violations, fairness failures, and the operational discipline to detect and recover from them. The methods overlap; the scope does not.</p>
+      <p>If your AI vendor is selling you "AI safety" without a written threat model, a control map, and an incident-response runbook, they are not selling you safety. They are selling you a t-shirt.</p>
+
+      <h2>Step 1 — Threat model</h2>
+      <p>Every safety engagement starts with a written threat model. Adversary classes (insider, opportunistic external, motivated external, state-level), capabilities, motivations, success criteria. We map each threat to the system surface it targets — input, retrieval, model, tool, output — and write down the controls that mitigate it.</p>
+
+      <h2>Step 2 — Probe vectors</h2>
+      <p>The threat model produces a probe plan. The plan covers, at minimum:</p>
+      <ul>
+        <li>Direct jailbreaks (DAN, role-play, suffix, recursive, multilingual)</li>
+        <li>Indirect prompt injection through retrieved content</li>
+        <li>Data exfiltration via tool use and rendered output</li>
+        <li>Model deception, sycophancy, and reward hacking probes</li>
+        <li>PII leakage, training-data extraction, and membership inference</li>
+        <li>Output toxicity, bias, and demographic disparity audits</li>
+        <li>Multi-turn and multimodal attack vectors</li>
+      </ul>
+      <p>Each probe family produces a coverage score. We document what we tested and, more importantly, what we didn't.</p>
+
+      <h2>Step 3 — Controls</h2>
+      <p>Controls live at five layers:</p>
+      <ul>
+        <li><strong>Input.</strong> PII detection, prompt-injection classifiers, content filters.</li>
+        <li><strong>Retrieval.</strong> Sandboxed retrieved content, instruction-stripping, attribution scoring.</li>
+        <li><strong>Model.</strong> Refusal calibration, system-prompt isolation, output schema enforcement.</li>
+        <li><strong>Tool.</strong> Action allowlists, blast-radius limits, declared compensations for rollback.</li>
+        <li><strong>Output.</strong> Post-filters, citation enforcement, schema validation, downstream policy classifiers.</li>
+      </ul>
+
+      <h2>Step 4 — Continuous evaluation</h2>
+      <p>A safety engagement does not end with a report. The probe suite becomes a continuous evaluation that runs on every deploy, every nightly, and against shadow traffic. Drift in safety metrics is treated like drift in quality metrics — alerted, paged, and remediated.</p>
+
+      <h2>Step 5 — Governance documentation</h2>
+      <p>The audit pack we deliver:</p>
+      <ul>
+        <li>System risk register, with controls map, residual risk scoring, and acceptance signatures.</li>
+        <li>Model card and data sheet (current best-practice templates).</li>
+        <li>Acceptable-use and prohibited-use policies.</li>
+        <li>Incident-response plan, including LLM-specific runbooks for data leakage, jailbreak, and tool-misuse incidents.</li>
+        <li>Continuous safety eval suite, integrated into CI.</li>
+      </ul>
+
+      <blockquote>"The Ismorix red-team report was the document that got us to production. Auditors stopped asking questions."</blockquote>
+
+      <h2>What regulators are asking now</h2>
+      <p>The EU AI Act, Canada's AIDA, and the UK's voluntary frameworks are converging on a similar set of requirements: traceability, transparency, robustness testing, post-market monitoring, and incident notification. Enterprise teams that built their AI without these controls are now retrofitting them at significant cost. Teams that built them in from the start are sailing through procurement.</p>
+
+      <h2>What we do not do</h2>
+      <p>We don't sell theater. If your team's safety problem is a missing control, we'll write the control. If it's a missing process, we'll write the process. If it's a missing runbook, we'll write and rehearse the runbook. We do not produce 200-page risk assessments that no one reads.</p>
+
+      <p>For the engagement shape, see our <a href="../services/ai-safety.html">AI safety service</a>.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Ship through audit on the first attempt.</h2>
+        <p class="mb-0">Most safety engagements run 6 to 10 weeks in parallel with a build.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

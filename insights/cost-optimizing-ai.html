@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>How to cut your inference bill 60% in a quarter — Insights — Ismorix</title>
+<meta name="description" content="Cascades, distillation, and the seven dials that actually matter. The playbook we run on every cost engagement." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>Cost optimisation</div>
+    <span class="eyebrow lime"><span class="dot"></span>Operations</span>
+    <div class="article-meta">
+      <span>Feb 2026</span><span class="dot"></span>
+      <span>10 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>How to cut your inference bill 60% in a quarter.</h1>
+    <p>The seven dials that actually move the meter, in the order we typically pull them.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>Where the cost is</h2>
+      <p>On every cost engagement we have run, the bill turns out to be uneven. Eighty percent of the spend goes to the largest model on the simplest queries. Sixty percent of latency is tied up in serialisation and queueing rather than the model itself. The first deliverable we hand to a client is always a cost map: cost per request, per agent, per feature, per tenant. Almost every team is surprised by what they find.</p>
+
+      <h2>Dial 1 — Cascade your models</h2>
+      <p>Try the small model first. If a verifier passes, return its output. If not, escalate to a medium model. If the medium model still fails, escalate to the frontier. On the agent workloads we typically see, a three-tier cascade lands 70% of traffic on the smallest tier and cuts cost by 4–6×.</p>
+      <p>The trick is the verifier. A weak verifier means too many escalations and you save nothing. A strong verifier — schema, semantic, business-rule — means most small-model outputs are good enough.</p>
+
+      <h2>Dial 2 — Continuous batching</h2>
+      <p>If you are not using vLLM or TensorRT-LLM with continuous batching, you are paying for an idle GPU. Most teams running self-hosted inference move to continuous batching and watch throughput double on the same hardware. This is the single highest-leverage change for self-hosted workloads.</p>
+
+      <h2>Dial 3 — KV-cache reuse</h2>
+      <p>Agent workloads call the model many times with overlapping prefixes. Prefix-caching the KV state cuts compute on every subsequent call by 30–50%. vLLM and TensorRT-LLM both support this, but it is off by default in many serving stacks.</p>
+
+      <h2>Dial 4 — Speculative decoding</h2>
+      <p>A small "draft" model proposes tokens that a large "target" model verifies in parallel. On structured output workloads, this routinely doubles tokens-per-second at no quality loss. Configure the draft model carefully — too small and the verifier rejects too often.</p>
+
+      <h2>Dial 5 — Distillation</h2>
+      <p>Train a 7B student to match a 70B teacher on your specific task surface. We typically see a 5–10× cost reduction with under one percentage point of quality loss when the task is narrow enough. NeuralForge has a built-in distillation harness for this.</p>
+
+      <h2>Dial 6 — Quantisation</h2>
+      <p>Int8 quantisation with per-task calibration is essentially free at production quality on most modern models. Int4 is harder but viable on 70B-class models with careful calibration. Both move memory pressure off the GPU and let you serve more concurrent requests.</p>
+
+      <h2>Dial 7 — Routing</h2>
+      <p>Send 60% of your traffic to a smaller model that is good enough. The router is a learnable component — train it on your eval surface, not your gut. We typically see another 2–3× cost reduction once a learned router replaces a rules-based one.</p>
+
+      <h2>The numbers in practice</h2>
+      <p>On a recent engagement for a North American media client we ran all seven dials. Starting bill: $1.2M / month against three large API providers. Ending bill: $432k / month, mostly self-hosted. p95 latency dropped 38% as a side effect.</p>
+
+      <blockquote>"We thought we were already lean. We were burning four times what we needed to."</blockquote>
+
+      <h2>What we don't do</h2>
+      <p>We do not move clients to a smaller model that fails on hard queries. We do not chase quantisation gains that show up on benchmarks but vanish on production traffic. The discipline is to measure cost, latency, and quality together — every change has to win on the joint metric, not just on the bill.</p>
+
+      <p>For the platform side, see <a href="../products/sentinel.html">Sentinel</a> for the cost-attribution wiring and <a href="../services/mlops.html">our MLOps service</a> for the engagement shape.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Most teams overpay by 3–5×.</h2>
+        <p class="mb-0">A cost engagement pays for itself before it ends.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

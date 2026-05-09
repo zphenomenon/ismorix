@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Voxel — Computer vision toolkit — Ismorix</title>
+<meta name="description" content="Voxel is the computer-vision toolkit for medical, industrial, and document imaging at billion-frame scale." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>Voxel</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow violet"><span class="dot"></span>Vision toolkit</span>
+        <h1>Voxel.</h1>
+        <p class="lead">A computer-vision toolkit for medical, industrial, and document imaging. DICOM-native, edge-deployable, audit-ready. Powers the imaging pipelines for Ismorix's hospital, manufacturing, and government clients.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">voxel / studies / ct-chest-1182 / annotate</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="440" fill="#06090f"/>
+          <!-- left tools -->
+          <rect x="0" y="0" width="48" height="440" fill="#080b15"/>
+          <line x1="48" y1="0" x2="48" y2="440" stroke="rgba(255,255,255,0.06)"/>
+          <g fill="#5d6a85">
+            <rect x="14" y="20" width="20" height="20" rx="4" fill="rgba(0,212,255,0.15)" stroke="rgba(0,212,255,0.4)"/>
+            <rect x="14" y="50" width="20" height="20" rx="4" stroke="rgba(255,255,255,0.15)" fill="none"/>
+            <rect x="14" y="80" width="20" height="20" rx="4" stroke="rgba(255,255,255,0.15)" fill="none"/>
+            <rect x="14" y="110" width="20" height="20" rx="4" stroke="rgba(255,255,255,0.15)" fill="none"/>
+            <rect x="14" y="140" width="20" height="20" rx="4" stroke="rgba(255,255,255,0.15)" fill="none"/>
+          </g>
+
+          <!-- main image area -->
+          <rect x="60" y="20" width="440" height="320" rx="8" fill="#0a0e1a"/>
+          <!-- "scan" gradient -->
+          <defs>
+            <radialGradient id="vx-scan" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#0d1426"/>
+              <stop offset=".4" stop-color="#11172a"/>
+              <stop offset="1" stop-color="#06090f"/>
+            </radialGradient>
+          </defs>
+          <rect x="60" y="20" width="440" height="320" rx="8" fill="url(#vx-scan)"/>
+          <!-- abstract anatomy -->
+          <g stroke="rgba(255,255,255,0.18)" fill="none" stroke-width="1">
+            <ellipse cx="280" cy="180" rx="160" ry="110"/>
+            <ellipse cx="280" cy="180" rx="120" ry="80"/>
+            <ellipse cx="220" cy="170" rx="40" ry="60"/>
+            <ellipse cx="340" cy="170" rx="40" ry="60"/>
+            <path d="M280 100 L280 260"/>
+          </g>
+          <!-- detected region -->
+          <rect x="240" y="200" width="40" height="34" stroke="#ff5d8f" stroke-width="1.5" fill="rgba(255,93,143,0.1)"/>
+          <text x="284" y="208" fill="#ff8fad" font-family="JetBrains Mono" font-size="10">nodule · 0.86 · 7mm</text>
+          <rect x="320" y="160" width="32" height="28" stroke="#00d4ff" stroke-width="1.2" fill="rgba(0,212,255,0.06)"/>
+          <text x="356" y="168" fill="#cdf3ff" font-family="JetBrains Mono" font-size="10">opacity · 0.42</text>
+
+          <!-- crosshair -->
+          <line x1="60" y1="180" x2="500" y2="180" stroke="rgba(0,212,255,0.15)"/>
+          <line x1="280" y1="20" x2="280" y2="340" stroke="rgba(0,212,255,0.15)"/>
+
+          <text x="68" y="36" fill="#5d6a85" font-family="JetBrains Mono" font-size="10">CT · 1.5mm slice 142/512 · WW 1500 / WL -600</text>
+
+          <!-- right inspector -->
+          <rect x="510" y="20" width="170" height="320" rx="8" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+          <text x="524" y="42" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">FINDINGS · 2</text>
+          <g font-family="JetBrains Mono" font-size="10">
+            <rect x="520" y="56" width="150" height="64" rx="6" fill="rgba(255,93,143,0.06)" stroke="rgba(255,93,143,0.25)"/>
+            <text x="528" y="74" fill="#ff8fad">• Nodule · RUL</text>
+            <text x="528" y="90" fill="#cdd5e6">conf 0.86 · 7mm</text>
+            <text x="528" y="106" fill="#5d6a85">routed: radiologist</text>
+
+            <rect x="520" y="130" width="150" height="64" rx="6" fill="rgba(0,212,255,0.05)" stroke="rgba(0,212,255,0.2)"/>
+            <text x="528" y="148" fill="#cdf3ff">• Opacity · LLL</text>
+            <text x="528" y="164" fill="#cdd5e6">conf 0.42 · 12mm</text>
+            <text x="528" y="180" fill="#5d6a85">routed: routine</text>
+          </g>
+
+          <!-- bottom: provenance -->
+          <g transform="translate(60,360)">
+            <rect width="620" height="60" rx="8" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="22" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">LINEAGE</text>
+            <text x="14" y="44" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">study sha-3a91 · model ct-chest@v7 · weights f1c2 · run 2026-04-22T14:08Z · audited ✓</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>DICOM-native</h3>
+        <p>Voxel speaks DICOM end-to-end. Studies stay in their native format from ingestion to inference to PACS round-trip.</p>
+      </div>
+      <div class="card violet">
+        <h3>Active learning</h3>
+        <p>Built-in active learning loops: confidence-routed re-labelling, agreement scoring, and dataset diff against your last model.</p>
+      </div>
+      <div class="card lime">
+        <h3>Edge ready</h3>
+        <p>One target, three runtimes: TensorRT, OpenVINO, and Hailo. Sub-100ms on Jetson, sub-30ms on a single H100.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Domains</th><td>Medical · Industrial · Document · Retail · Geospatial</td></tr>
+        <tr><th>Models</th><td>ConvNeXt · DINOv3 · SAM-2 · custom domain backbones</td></tr>
+        <tr><th>Compliance</th><td>PHIPA · HIPAA · FDA SaMD · ISO 13485 work supported</td></tr>
+        <tr><th>Pricing</th><td>From $0.0014 / inference · Enterprise from $4.8k / month base</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>From pixel to ledger entry, with audit and lineage.</h2>
+        <p class="mb-0">See <a href="../case-studies/hospital-imaging.html">a real Voxel deployment</a>.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

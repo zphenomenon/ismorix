@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Federal-grade document intelligence — Case study — Ismorix</title>
+<meta name="description" content="A 28-week engagement: 20M-page corpus, sovereign Canadian deployment, 7-week pilot to production. Zero PII leakage in 18 months of audit." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Document intelligence</div>
+    <span class="eyebrow lime"><span class="dot"></span>Government · 28 weeks · 2023</span>
+    <h1>Federal-grade document intelligence on sovereign infrastructure.</h1>
+    <p>A federal department needed to make 20 million pages of historical correspondence searchable, summarisable, and conversationally queryable — without a single byte ever leaving Canadian borders. Sovereign deployment, Protected B controls, and a seven-week pilot deadline.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">20M</span><span class="label">pages indexed</span></div>
+      <div class="stat"><span class="num">7 wk</span><span class="label">pilot to production</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">PII leakage events (18 mo audit)</span></div>
+      <div class="stat"><span class="num">PB</span><span class="label">Protected B aligned</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>The corpus was a mix of typed memos, hand-marked annotations, scanned forms, and digital-born documents stretching back four decades. Critical context for current programs lived in those documents, but staff retrieved it by emailing the records team and waiting two weeks. The brief was a self-serve question-answering surface that any cleared analyst could use, with full citation back to source pages — and zero possibility of model output exfiltrating PII to an external endpoint.</p>
+
+      <h2>The approach</h2>
+      <p>We deployed entirely inside ca-central-1 in a sovereign account with Protected B-aligned controls. Every component, including model weights, ran on infrastructure the department could audit and own.</p>
+      <ul>
+        <li><strong>Ingestion.</strong> A SignalFlow pipeline parsed and chunked 20M pages with layout-aware OCR, table extraction, and aggressive deduplication. A custom redaction model removed PII before any text reached the embedding store.</li>
+        <li><strong>Index.</strong> Hybrid retrieval: BM25 over an inverted index, dense retrieval over BGE embeddings, and structured filters on classification, date, and program code. A cross-encoder reranker fused the streams.</li>
+        <li><strong>Generation.</strong> A 70B-parameter open-weights base, continued-pretrained on the department's domain corpus, then SFT-tuned for citation-faithful answers. Hosted on H100s in ca-central-1.</li>
+        <li><strong>Safety.</strong> Output guardrails enforced citation of at least one source per claim, refusal on out-of-scope queries, and a separate adversarial classifier looking for prompt-injection signatures in retrieved content.</li>
+      </ul>
+
+      <h2>Evaluation discipline</h2>
+      <p>We built a 4,200-question expert-adjudicated benchmark before training began. Every model release ran against the benchmark plus an adversarial probe set targeting prompt injection through retrieved content, citation hallucination, and PII regurgitation. Sentinel exported the eval log into the department's GRC tool nightly.</p>
+      <blockquote>"Ismorix is the first vendor we have worked with that arrived with the audit pack already written."<br/>— Director General, Information Management</blockquote>
+
+      <h2>The outcome</h2>
+      <p>The pilot went live in week seven, ahead of the political deadline. Eighteen months on, the system has answered 1.4M analyst queries with a 94.2% expert-adjudicated answer-quality score and zero PII leakage events flagged in audit.</p>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/signalflow.html">SignalFlow</a> — sovereign ingestion plane</li>
+        <li><a href="../products/neuralforge.html">NeuralForge</a> — pretraining and SFT</li>
+        <li><a href="../products/sentinel.html">Sentinel</a> — observability with audit-grade export</li>
+        <li><a href="../products/agentmesh.html">AgentMesh</a> — retrieval/reasoning/verification orchestration</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="../services/cloud-architecture.html">Cloud architecture</a> for our sovereign-deployment patterns.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Sovereign deployment in your future?</h2>
+        <p class="mb-0">Our public-sector advisor reviews every sovereign engagement at scoping.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

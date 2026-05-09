@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MLOps & Inference Infrastructure — Services — Ismorix</title>
+<meta name="description" content="MLOps and inference infrastructure: continuous evaluation, blue/green model rollouts, latency budgets, and 60–80% cost reductions on existing workloads." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>MLOps & Inference</div>
+    <span class="eyebrow violet"><span class="dot"></span>MLOps · 8–16 weeks</span>
+    <h1>The boring infrastructure that makes the exciting models run.</h1>
+    <p>The team that wins the AI race is the one that can ship a new model on Friday and roll it back on Monday without anyone noticing. We build the inference plane that lets you do that.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#savings">Cost savings</a></li>
+          <li><a href="#stack">Reference stack</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="scope">What an MLOps engagement covers</h2>
+        <ul>
+          <li><strong>Continuous evaluation.</strong> A held-out + adversarial + behavioural eval suite that runs every PR, every nightly, and every deploy.</li>
+          <li><strong>Blue/green model rollouts.</strong> Shadow + canary + gradual rollout with automatic rollback on eval drop.</li>
+          <li><strong>Inference plane.</strong> vLLM / Triton / TensorRT-LLM serving with autoscaling, KV-cache offload, and speculative decoding where it pays.</li>
+          <li><strong>Latency engineering.</strong> p50, p95, p99 budgets defended end-to-end, including queue time and serialisation.</li>
+          <li><strong>Cost engineering.</strong> Routing cascades, batching, distillation, and quantisation. Most engagements cut inference spend 60–80%.</li>
+          <li><strong>Observability.</strong> Trace per request, attribution per agent, and cost per logical action.</li>
+        </ul>
+
+        <h2 id="savings">Where the cost savings come from</h2>
+        <p>The seven dials that move the meter, in our typical order of operations:</p>
+        <ol>
+          <li><strong>Cascading models.</strong> Try the small model first. The medium model second. The big model only when verifier fails. Average 4–6× cost reduction.</li>
+          <li><strong>Batching.</strong> Continuous batching with vLLM doubles throughput on most workloads.</li>
+          <li><strong>KV-cache reuse.</strong> Prefix caching for repeated context. Often 30–50% latency reduction on agent workloads.</li>
+          <li><strong>Speculative decoding.</strong> A draft model proposes, the target verifies. Up to 2× tokens/sec.</li>
+          <li><strong>Distillation.</strong> Train a 7B student that matches a 70B teacher on your task.</li>
+          <li><strong>Quantisation.</strong> Int4 / int8 with per-task calibration. Memory drops, throughput rises.</li>
+          <li><strong>Routing.</strong> Send 60% of traffic to a smaller model that is good enough.</li>
+        </ol>
+
+        <blockquote>"We were running on three large API providers. Ismorix moved 70% of our traffic in-house, cut our bill by 64%, and our p95 dropped 38%."<br/>— Head of AI Platform, North American media group</blockquote>
+
+        <h2 id="stack">Reference stack</h2>
+        <pre><code>Serving:       vLLM · TensorRT-LLM · Triton Inference Server
+Orchestration: Kubernetes · KEDA · Karpenter · NVIDIA GPU Operator
+Evals:         Ismorix internal harness · lm-eval-harness · domain probes
+Observability: Sentinel · OpenTelemetry · Prometheus · Loki
+CI/CD:         GitHub Actions · ArgoCD · Flux
+Cost mgmt:     Sentinel attribution · per-tenant budget gates</code></pre>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>8–16 weeks</td></tr>
+            <tr><th>Fee</th><td>$220k–$640k CAD</td></tr>
+            <tr><th>Typical savings</th><td>60–80% inference cost reduction; 30–50% p95 latency reduction</td></tr>
+            <tr><th>Cloud</th><td>AWS · GCP · Azure · sovereign Canadian regions</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../products/sentinel.html">Sentinel</a> for the observability layer and <a href="../insights/cost-optimizing-ai.html">How to cut your inference bill 60% in a quarter</a> for our long-form take.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Most teams overpay for inference by 3–5×.</h2>
+        <p class="mb-0">An MLOps engagement pays for itself before it ends.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

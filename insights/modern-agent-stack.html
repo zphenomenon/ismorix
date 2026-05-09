@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The modern agent stack — Insights — Ismorix</title>
+<meta name="description" content="The five-layer reference architecture we deploy on every multi-agent engagement. Why each layer matters and the failure mode it prevents." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>The modern agent stack</div>
+    <span class="eyebrow violet"><span class="dot"></span>Architecture</span>
+    <div class="article-meta">
+      <span>Mar 2026</span><span class="dot"></span>
+      <span>14 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>The modern agent stack.</h1>
+    <p>The five-layer reference architecture we deploy on every multi-agent engagement. Why each layer matters and the failure mode it prevents.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>Why a reference architecture</h2>
+      <p>Most agent systems we are asked to rescue look the same. They start as a single LLM call with tools attached, get a retry loop bolted on, gain three or four "agent" components with no clear contracts between them, and accumulate just enough special-case branching to make the whole thing impossible to reason about. By the time we are called in, the symptoms are predictable: nondeterministic failures, runaway costs, and a stack-trace that says nothing useful.</p>
+      <p>The remedy is not a better prompt. It is a clean architecture. Below is the five-layer reference we deploy on every engagement.</p>
+
+      <h2>Layer 1 — Contracts</h2>
+      <p>Every boundary between agents is a typed schema. Inputs and outputs have explicit pre- and postconditions. A schema mismatch is a routed event with an opinion about what to do next, not a silent JSON parse error.</p>
+      <p>The failure mode this prevents: <em>silent disagreement</em> between agents. When the router thinks the retriever returns five documents and the retriever sometimes returns three, you get bug reports that are impossible to reproduce. With contracts, the disagreement is loud and the rollback is automatic.</p>
+
+      <h2>Layer 2 — Routing</h2>
+      <p>A router decides which downstream agent — and which model size — handles a given request. The router is the only place where cost-versus-capability trade-offs get made, and it is the layer that most distinguishes a serious agent system from a toy.</p>
+      <pre><code>route(request) -&gt; agent_selection
+  if request.complexity &lt; threshold_simple:
+    return Route(agent="reason@7b", verifier="schema_only")
+  if request.has_attachment:
+    return Route(agent="multimodal@70b", verifier="full")
+  return Route(agent="reason@13b", verifier="full")</code></pre>
+      <p>The failure mode this prevents: paying frontier-model prices for back-of-house work. Most agent workloads have a long tail of trivial requests; routing them to a 7B local model cuts cost by 4× without measurable quality loss.</p>
+
+      <h2>Layer 3 — State</h2>
+      <p>State is an append-only event log per session. Every agent action and every external event is a record in the log. Working state is a function of the log, not a separate mutable object.</p>
+      <p>The failure mode this prevents: incident replay being impossible. If you cannot reconstruct a session from a log, you cannot debug, audit, or backfill changes. Most teams skip this and learn the hard way.</p>
+
+      <h2>Layer 4 — Verification</h2>
+      <p>At every boundary, an output is checked: against its schema, against semantic constraints, against safety policies, against business rules. Verifiers are typed, composable, and version-pinned. Failed verification is a routed event with a defined remediation path.</p>
+      <p>The failure mode this prevents: hallucinations and policy violations leaking to users. The verifier is the difference between an agent that fails open and one that fails safe.</p>
+
+      <h2>Layer 5 — Rollback</h2>
+      <p>Every action is reversible at the contract boundary, or it is not allowed. Side-effecting tools declare their compensations. The system can always return to a known good state.</p>
+      <p>The failure mode this prevents: agents that emit irrecoverable side effects on the wrong path. The day a side-effect-producing agent runs amok in production is the day this layer pays for itself.</p>
+
+      <h2>What this looks like in code</h2>
+      <pre><code>graph = AgentMesh(
+  contracts = ContractRegistry.load("./contracts"),
+  routes    = Router.from_policy("cost-aware-v3"),
+  state     = EventLog(backend="duckdb+s3"),
+  verifiers = VerifierRegistry.load("./verifiers"),
+  rollback  = CompensationRegistry.load("./compensations"),
+)
+graph.deploy("aurora-3", regions=["ca-central-1", "us-west-2"])</code></pre>
+
+      <h2>What we leave out</h2>
+      <p>The reference does not prescribe a model, a vendor, or a prompt strategy. Those are decisions you make per agent. What it prescribes is the operating discipline around them. We have run this architecture against models from four vendors and a dozen open-weights checkpoints; it survives every swap because the discipline doesn't depend on the model.</p>
+
+      <p>If you want to see this stack running, see <a href="../products/agentmesh.html">AgentMesh</a> — the runtime we built to enforce these layers — and <a href="../case-studies/media-personalization.html">the media personalisation case study</a> for a real deployment.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Replace the loop with a mesh.</h2>
+        <p class="mb-0">Most agent rescue engagements run 12 to 24 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

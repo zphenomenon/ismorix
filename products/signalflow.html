@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SignalFlow — Streaming data pipelines — Ismorix</title>
+<meta name="description" content="SignalFlow: streaming data pipelines that feed retrieval and online inference. Built on Apache Arrow and DuckDB internals." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>SignalFlow</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow lime"><span class="dot"></span>Streaming data</span>
+        <h1>SignalFlow.</h1>
+        <p class="lead">Streaming data pipelines that feed retrieval and online inference. Arrow-native, idempotent, lineage-tracked. The data plane behind every Ismorix RAG system.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">signalflow / pipelines / docs-ingest / topology</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="440" fill="#06090f"/>
+          <text x="20" y="32" fill="#fff" font-family="Space Grotesk" font-size="15" font-weight="600">docs-ingest · v6 · running</text>
+          <text x="20" y="50" fill="#5d6a85" font-family="JetBrains Mono" font-size="11">22.4M docs/day · p95 ingest 1.4s · 0 replays</text>
+
+          <!-- pipeline DAG -->
+          <g font-family="JetBrains Mono" font-size="11">
+            <!-- nodes -->
+            <rect x="20" y="100" width="120" height="56" rx="8" fill="rgba(0,212,255,0.08)" stroke="rgba(0,212,255,0.3)"/>
+            <text x="80" y="124" fill="#cdf3ff" text-anchor="middle">source · s3</text>
+            <text x="80" y="142" fill="#5d6a85" text-anchor="middle">22.4M / d</text>
+
+            <rect x="180" y="60" width="120" height="56" rx="8" fill="rgba(124,58,237,0.08)" stroke="rgba(124,58,237,0.3)"/>
+            <text x="240" y="84" fill="#cdb5ff" text-anchor="middle">parse · pdf</text>
+            <text x="240" y="102" fill="#5d6a85" text-anchor="middle">8.1M / d</text>
+
+            <rect x="180" y="140" width="120" height="56" rx="8" fill="rgba(124,58,237,0.08)" stroke="rgba(124,58,237,0.3)"/>
+            <text x="240" y="164" fill="#cdb5ff" text-anchor="middle">parse · html</text>
+            <text x="240" y="182" fill="#5d6a85" text-anchor="middle">14.3M / d</text>
+
+            <rect x="340" y="100" width="120" height="56" rx="8" fill="rgba(182,255,0,0.06)" stroke="rgba(182,255,0,0.3)"/>
+            <text x="400" y="124" fill="#d4ff66" text-anchor="middle">chunk · semantic</text>
+            <text x="400" y="142" fill="#5d6a85" text-anchor="middle">112M / d</text>
+
+            <rect x="500" y="60" width="120" height="56" rx="8" fill="rgba(255,184,77,0.08)" stroke="rgba(255,184,77,0.3)"/>
+            <text x="560" y="84" fill="#ffd9a3" text-anchor="middle">embed · bge-large</text>
+            <text x="560" y="102" fill="#5d6a85" text-anchor="middle">112M / d</text>
+
+            <rect x="500" y="140" width="120" height="56" rx="8" fill="rgba(255,184,77,0.08)" stroke="rgba(255,184,77,0.3)"/>
+            <text x="560" y="164" fill="#ffd9a3" text-anchor="middle">enrich · ner</text>
+            <text x="560" y="182" fill="#5d6a85" text-anchor="middle">112M / d</text>
+
+            <rect x="620" y="100" width="60" height="56" rx="8" fill="rgba(255,93,143,0.08)" stroke="rgba(255,93,143,0.3)"/>
+            <text x="650" y="124" fill="#ffc1d5" text-anchor="middle">sink</text>
+            <text x="650" y="142" fill="#5d6a85" text-anchor="middle">qdrant</text>
+
+            <!-- edges -->
+            <path d="M140 124 Q160 88 180 88" stroke="#00d4ff" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M140 132 Q160 168 180 168" stroke="#00d4ff" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M300 88 Q320 112 340 124" stroke="#7c3aed" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M300 168 Q320 144 340 132" stroke="#7c3aed" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M460 124 Q480 88 500 88" stroke="#b6ff00" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M460 132 Q480 168 500 168" stroke="#b6ff00" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M620 88 Q640 112 650 122" stroke="#ffb84d" fill="none" stroke-width="1.4" opacity=".7"/>
+            <path d="M620 168 Q640 144 650 134" stroke="#ffb84d" fill="none" stroke-width="1.4" opacity=".7"/>
+
+            <circle r="3" fill="#00d4ff">
+              <animateMotion dur="4s" repeatCount="indefinite" path="M140 124 Q160 88 180 88 L300 88 Q320 112 340 124 L460 124 Q480 88 500 88 L620 88 Q640 112 650 124"/>
+            </circle>
+          </g>
+
+          <!-- bottom panels -->
+          <g transform="translate(20,230)">
+            <rect width="320" height="190" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">THROUGHPUT · LAST 1H</text>
+            <g transform="translate(14,40)">
+              <rect x="0" y="60" width="14" height="40" fill="#00d4ff"/>
+              <rect x="20" y="50" width="14" height="50" fill="#00d4ff"/>
+              <rect x="40" y="40" width="14" height="60" fill="#00d4ff"/>
+              <rect x="60" y="35" width="14" height="65" fill="#00d4ff"/>
+              <rect x="80" y="30" width="14" height="70" fill="#00d4ff"/>
+              <rect x="100" y="25" width="14" height="75" fill="#00d4ff"/>
+              <rect x="120" y="22" width="14" height="78" fill="#00d4ff"/>
+              <rect x="140" y="20" width="14" height="80" fill="#00d4ff"/>
+              <rect x="160" y="18" width="14" height="82" fill="#00d4ff"/>
+              <rect x="180" y="20" width="14" height="80" fill="#00d4ff"/>
+              <rect x="200" y="22" width="14" height="78" fill="#00d4ff"/>
+              <rect x="220" y="24" width="14" height="76" fill="#00d4ff"/>
+              <rect x="240" y="22" width="14" height="78" fill="#00d4ff"/>
+              <rect x="260" y="20" width="14" height="80" fill="#00d4ff"/>
+              <rect x="280" y="18" width="14" height="82" fill="#00d4ff"/>
+            </g>
+            <text x="14" y="170" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">peak 4.2k events/s · sustained 1.8k events/s</text>
+          </g>
+          <g transform="translate(360,230)">
+            <rect width="320" height="190" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="24" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">LINEAGE · doc#a193ff</text>
+            <g font-family="JetBrains Mono" font-size="11">
+              <text x="14" y="50" fill="#5d6a85">source</text><text x="100" y="50" fill="#cdd5e6">s3://corpus/2026-04/q.pdf</text>
+              <text x="14" y="72" fill="#5d6a85">parse</text><text x="100" y="72" fill="#cdd5e6">pdf@v3.1 · 142 pages → 1284 chunks</text>
+              <text x="14" y="94" fill="#5d6a85">embed</text><text x="100" y="94" fill="#cdd5e6">bge-large@v1.5 · 1024d</text>
+              <text x="14" y="116" fill="#5d6a85">enrich</text><text x="100" y="116" fill="#cdd5e6">ner@v2 · 38 entities</text>
+              <text x="14" y="138" fill="#5d6a85">sink</text><text x="100" y="138" fill="#cdd5e6">qdrant://prod / collection/docs</text>
+              <text x="14" y="160" fill="#5d6a85">audit</text><text x="100" y="160" fill="#b6ff00">verified ✓ · sha 9c3a..</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Arrow-native</h3>
+        <p>Zero-copy from source to sink. Columnar end-to-end. SignalFlow speaks Arrow Flight at every internal boundary.</p>
+      </div>
+      <div class="card violet">
+        <h3>Idempotent everywhere</h3>
+        <p>Every operator is content-addressed. Re-running a backfill is a no-op when nothing changed. Replays are routine.</p>
+      </div>
+      <div class="card lime">
+        <h3>Lineage by default</h3>
+        <p>Every record knows where it came from. OpenLineage-compatible audit log, exportable to your governance tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Sources</th><td>S3 · GCS · Azure Blob · Postgres CDC · Kafka · Kinesis · webhooks</td></tr>
+        <tr><th>Sinks</th><td>Qdrant · LanceDB · Vespa · Postgres · Iceberg · custom</td></tr>
+        <tr><th>Throughput</th><td>Tested at 8M events / minute per cluster</td></tr>
+        <tr><th>Pricing</th><td>From $0.018 / vCPU-hour · Enterprise volume from $9k / month base</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>The data plane your retrieval deserves.</h2>
+        <p class="mb-0">SignalFlow installs in your VPC and integrates with your existing storage.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

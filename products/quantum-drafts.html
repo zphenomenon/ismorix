@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quantum Drafts — Code generation for AI engineers — Ismorix</title>
+<meta name="description" content="Quantum Drafts is a code-generation copilot built for AI engineering teams: aware of your services, contracts, and idioms." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="products">
+<div id="site-nav"></div>
+
+<main>
+  <section class="container">
+    <div class="breadcrumb" style="padding-top:40px;"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Products</a><span class="sep">/</span>Quantum Drafts</div>
+    <div class="product-hero">
+      <div>
+        <span class="eyebrow violet"><span class="dot"></span>Code generation</span>
+        <h1>Quantum Drafts.</h1>
+        <p class="lead">A code-generation copilot built specifically for AI engineering teams. Aware of your services, your contracts, your evals, and the patterns your team actually uses. Self-hosted on your infrastructure.</p>
+        <div class="hero-actions">
+          <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+          <a href="../resources/docs.html" class="btn btn-ghost">Docs</a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="mockup-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">aurora-3 / agents / writer.py · quantum-drafts</span></div>
+        <svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+          <rect width="700" height="440" fill="#06090f"/>
+          <!-- gutter -->
+          <g font-family="JetBrains Mono" font-size="11">
+            <text x="20" y="40" fill="#5d6a85"> 24</text><text x="60" y="40" fill="#cdd5e6">async def write_answer(</text>
+            <text x="20" y="58" fill="#5d6a85"> 25</text><text x="60" y="58" fill="#cdd5e6">    ctx: RequestCtx,</text>
+            <text x="20" y="76" fill="#5d6a85"> 26</text><text x="60" y="76" fill="#cdd5e6">    reasoning: ReasoningOutput,</text>
+            <text x="20" y="94" fill="#5d6a85"> 27</text><text x="60" y="94" fill="#cdd5e6">) -&gt; WriterOutput:</text>
+            <text x="20" y="112" fill="#5d6a85"> 28</text><text x="60" y="112" fill="#cdd5e6">    """Render the final answer and validate."""</text>
+            <text x="20" y="130" fill="#5d6a85"> 29</text>
+            <!-- ghost completion -->
+            <rect x="56" y="138" width="600" height="160" fill="rgba(124,58,237,0.06)"/>
+            <text x="20" y="154" fill="#7c3aed" font-weight="700">▸</text>
+            <text x="60" y="154" fill="#c4a5ff">    schema = ctx.contracts["writer.v3"].output</text>
+            <text x="60" y="172" fill="#c4a5ff">    candidate = await render_template(</text>
+            <text x="60" y="190" fill="#c4a5ff">        template=ctx.prompts["writer/answer.txt"],</text>
+            <text x="60" y="208" fill="#c4a5ff">        ctx=ctx, reasoning=reasoning,</text>
+            <text x="60" y="226" fill="#c4a5ff">    )</text>
+            <text x="60" y="244" fill="#c4a5ff">    parsed = schema.parse(candidate)</text>
+            <text x="60" y="262" fill="#c4a5ff">    await ctx.verifier("writer/safety").assert_(parsed)</text>
+            <text x="60" y="280" fill="#c4a5ff">    return WriterOutput(answer=parsed, traces=ctx.span)</text>
+          </g>
+
+          <!-- side panel: context -->
+          <g transform="translate(420,310)">
+            <rect width="260" height="110" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="22" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">CONTEXT · 14 SOURCES</text>
+            <g font-family="JetBrains Mono" font-size="11">
+              <text x="14" y="44" fill="#cdf3ff">▸ contracts/writer.v3.proto</text>
+              <text x="14" y="62" fill="#cdf3ff">▸ prompts/writer/answer.txt</text>
+              <text x="14" y="80" fill="#cdf3ff">▸ verifiers/writer/safety.py</text>
+              <text x="14" y="98" fill="#5d6a85">+ 11 indexed</text>
+            </g>
+          </g>
+
+          <!-- accept hint -->
+          <g transform="translate(20,370)">
+            <rect width="380" height="50" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.06)"/>
+            <text x="14" y="20" fill="#5d6a85" font-family="JetBrains Mono" font-size="10" letter-spacing="1.4">DRAFT</text>
+            <text x="14" y="38" fill="#cdd5e6" font-family="JetBrains Mono" font-size="11">Tab ⇥ accept · Esc dismiss · ⌘K refine · 8 alts</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Repo-aware</h3>
+        <p>Indexes your services, contracts, prompts, and evals. Suggestions that fit your codebase, not a generic monorepo from the training set.</p>
+      </div>
+      <div class="card violet">
+        <h3>Self-hosted</h3>
+        <p>Runs in your VPC against your own model. No code leaves your perimeter. Sovereign deploys supported.</p>
+      </div>
+      <div class="card lime">
+        <h3>Eval-gated</h3>
+        <p>Drafts are scored against your existing evals before they show up in the editor. Quality bar set by you, enforced by the tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tbody>
+        <tr><th>Editors</th><td>VS Code · JetBrains family · Neovim · web</td></tr>
+        <tr><th>Models</th><td>Self-hosted aurora-class · Anthropic · OpenAI · Bedrock</td></tr>
+        <tr><th>Indexing</th><td>SignalFlow connector · incremental · privacy-preserving</td></tr>
+        <tr><th>Pricing</th><td>From $84 / seat / month · Enterprise volume from 25 seats</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>A copilot that knows your stack.</h2>
+        <p class="mb-0">Self-hosted, eval-gated, and built for AI engineers.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Request a demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

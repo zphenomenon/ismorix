@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RAG patterns that scale — Insights — Ismorix</title>
+<meta name="description" content="Why hybrid retrieval wins, what to do when your corpus crosses 100M records, and the reranker that actually matters." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>RAG patterns that scale</div>
+    <span class="eyebrow violet"><span class="dot"></span>Retrieval</span>
+    <div class="article-meta">
+      <span>Jan 2026</span><span class="dot"></span>
+      <span>11 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>RAG patterns that scale.</h1>
+    <p>Why hybrid retrieval wins, what to do when your corpus crosses 100M records, and the reranker that actually matters.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>Pure semantic loses to hybrid every time</h2>
+      <p>Pure semantic search performs beautifully on the queries you tested it on, and embarrassingly on the queries you didn't. Out-of-distribution queries — abbreviations, jargon, error codes, named entities — are dominated by lexical methods. We have not seen a serious production deployment in three years where pure semantic outperformed a properly tuned hybrid.</p>
+      <p>The right answer is almost always the same: BM25 over an inverted index, dense retrieval over a domain-tuned embedder, and a cross-encoder reranker on top. Tune the fusion weights against your eval, not a public benchmark.</p>
+
+      <h2>Chunking is a feature, not a config</h2>
+      <p>Most RAG failures we are asked to fix are chunking failures. The naive 512-token chunk works for prose but mangles tables, code, and structured documents. Layout-aware chunking — boundaries respect document structure — is non-negotiable for serious corpora.</p>
+      <p>Practical rule of thumb: store both small chunks (semantic) and the parent document (context expansion at retrieval time). Retrieve small, return large.</p>
+
+      <h2>Embed once, re-embed often</h2>
+      <p>Embedding models are improving at roughly 2× per year. The corpus you embedded in 2024 is probably worth re-embedding in 2026. Build the re-embedding pipeline early — when it takes you 36 hours to re-embed 100M records, you'll do it; when it takes 36 days, you won't.</p>
+
+      <h2>The reranker that actually matters</h2>
+      <p>A first-stage retriever's job is recall, not precision. It surfaces 100 candidates that probably contain the right answer. The reranker's job is to put the right answer at position 1.</p>
+      <p>Here is the playbook we use:</p>
+      <ul>
+        <li>Distil a cross-encoder from a strong open teacher down to ~100M parameters.</li>
+        <li>Fine-tune on your domain using hard-negatives mined from production logs.</li>
+        <li>Cap top-K at 50 entering the reranker, 5 exiting.</li>
+      </ul>
+      <p>This routinely lifts NDCG@10 by 8–12 points and is the single highest-leverage change for most production RAG systems.</p>
+
+      <h2>What changes at 100M records</h2>
+      <p>Below 100M records, almost any vector store will work. Above 100M, the engineering details start to dominate:</p>
+      <ul>
+        <li>HNSW memory becomes a real cost. IVF-PQ or learned indexes start to make sense.</li>
+        <li>Re-embedding becomes a multi-day job; build incremental re-embedding from day one.</li>
+        <li>Sharding strategy matters more than vector store choice. Shard on your dominant filter (tenant, date, language) to keep per-shard indexes manageable.</li>
+        <li>Hybrid retrieval performance gets worse if your two stages live in different systems with different update cadences. Keep them aligned.</li>
+      </ul>
+
+      <h2>Freshness is a feature</h2>
+      <p>Most teams under-invest in freshness. If your corpus updates daily but your index updates weekly, you are showing users stale results that the business has already corrected. Define a staleness budget per dataset, monitor it, and alert on violation.</p>
+
+      <h2>Eval the retriever separately from the model</h2>
+      <p>The single most common diagnostic mistake we see is teams evaluating end-to-end RAG quality and concluding their model is the problem. Almost always, it's the retriever. Always evaluate retrieval recall@K and reranker NDCG@10 independently from the generation step. If recall is poor, no model can save you.</p>
+
+      <blockquote>"Recall@10 went from 0.61 to 0.94 in six weeks. We thought our retrieval was fine. It wasn't."</blockquote>
+
+      <h2>What we don't recommend</h2>
+      <p>We don't recommend graph RAG as a default — it's powerful in narrow domains but adds complexity that isn't worth it for 80% of corpora. We don't recommend per-query agentic retrieval planning until your latency budget can absorb it; for most workloads, a fast hybrid with reranking is faster and as good.</p>
+
+      <p>For the runtime, see <a href="../products/signalflow.html">SignalFlow</a> for the data plane and <a href="vector-db-benchmarks.html">our vector DB benchmark</a> for choices at the index layer.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Retrieval that holds up at scale.</h2>
+        <p class="mb-0">A typical retrieval engagement runs 10 to 20 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

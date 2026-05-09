@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Cloud Architecture — Services — Ismorix</title>
+<meta name="description" content="Multi-region GPU fleets, sovereign deploys, edge inference plans. Hyperscaler-fluent and vendor-pragmatic." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>Cloud Architecture</div>
+    <span class="eyebrow"><span class="dot"></span>Cloud Architecture · 6–12 weeks</span>
+    <h1>Multi-region, multi-cloud, multi-tenant — without the chaos.</h1>
+    <p>We design AI infrastructure that runs across hyperscalers, sovereign regions, and edge devices. Pragmatic on vendor lock-in, opinionated on operational discipline.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#scope">Scope</a></li>
+          <li><a href="#sovereign">Sovereign deploys</a></li>
+          <li><a href="#patterns">Patterns we use</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="scope">Scope</h2>
+        <ul>
+          <li><strong>GPU fleet design.</strong> Right-sizing across H100, H200, MI300X, B200; reserved vs on-demand vs spot.</li>
+          <li><strong>Multi-region serving.</strong> Active-active inference with regional failover and KV-cache locality.</li>
+          <li><strong>Network plane.</strong> Private interconnect, egress design, and DNS strategy that survives regional outages.</li>
+          <li><strong>Identity and tenancy.</strong> Per-tenant isolation, audit-grade access control, secrets management.</li>
+          <li><strong>Cost discipline.</strong> Reservation strategy, savings plans, and the cost-attribution wiring that makes them stick.</li>
+        </ul>
+
+        <h2 id="sovereign">Sovereign Canadian deploys</h2>
+        <p>For our public-sector and regulated-industry clients, we run inside ca-central-1 with Protected B-aligned controls. Our advisory board includes a former senior public-sector technology executive who reviews every sovereign engagement.</p>
+
+        <h2 id="patterns">Patterns we deploy frequently</h2>
+        <ul>
+          <li><strong>Two-cloud failover.</strong> Primary on one hyperscaler, warm standby on a second, validated by quarterly chaos drills.</li>
+          <li><strong>GPU pool sharing.</strong> One pool for batch training, one for online serving, with priority preemption.</li>
+          <li><strong>Edge-fronted inference.</strong> Anycast edge for routing + auth, regional GPUs for compute.</li>
+          <li><strong>Sovereign island.</strong> A region that talks to nothing outside its border by design.</li>
+        </ul>
+
+        <blockquote>"Ismorix designed the GPU fleet that runs our entire AI platform. Zero unplanned downtime in 14 months. And we save more on reservations than they charged us."<br/>— Director of Cloud Engineering, FinTech</blockquote>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>6–12 weeks</td></tr>
+            <tr><th>Fee</th><td>$160k–$420k CAD</td></tr>
+            <tr><th>Cloud</th><td>AWS · GCP · Azure · OCI · sovereign Canadian regions</td></tr>
+            <tr><th>Output</th><td>IaC modules (Terraform / Pulumi), runbooks, incident-response playbooks</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../company/security.html">Security & compliance</a> and <a href="../resources/whitepapers.html">Whitepapers</a> for the deployment patterns we publish openly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Right-size your AI cloud before your AI bill does it for you.</h2>
+        <p class="mb-0">Most engagements pay for themselves in reservation savings.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

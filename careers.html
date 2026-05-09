@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Careers — Ismorix</title>
+<meta name="description" content="Ismorix is small on purpose. When we open a role, here is what we look for, and what to expect." />
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<style>
+  .role-card { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 24px; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,0.025); align-items: center; margin-bottom: 14px; transition: border-color .15s ease; }
+  .role-card:hover { border-color: var(--line-2); }
+  .role-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .role-card .meta { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--text-mute); }
+  @media (max-width: 720px) { .role-card { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-section="about">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <span class="eyebrow violet"><span class="dot"></span>Careers</span>
+    <h1>We hire rarely. When we do, the bar is high.</h1>
+    <p>Ismorix is small on purpose. We open one to two roles per year, always senior, and we keep the team shape tight. If that sounds right to you, here's how we think about it.</p>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Senior, hands-on, owner-shaped</h3>
+        <p>You write the code that ships. You design the architecture you build. You're with the system from first commit to handoff.</p>
+      </div>
+      <div class="card violet">
+        <h3>Compensation that respects the bar</h3>
+        <p>We pay at top-of-Vancouver-market for senior IC work, plus profit share on engagements you ship. No equity theatre — clear cash + share.</p>
+      </div>
+      <div class="card lime">
+        <h3>Vancouver hub, remote-friendly</h3>
+        <p>HQ is Mount Pleasant, Vancouver. We work hybrid — three days/week in person for Vancouver hires, fully remote for the right specialists across Canada.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Open roles</span>
+      <h2>Currently hiring.</h2>
+    </div>
+
+    <div class="role-card">
+      <div>
+        <h3>Senior Applied AI Engineer (LLMs)</h3>
+        <p class="muted mb-0">You'll lead end-to-end LLM development engagements: dataset curation, training, evals, and production deploy.</p>
+      </div>
+      <div class="meta">Vancouver / Remote (Canada)<br/>Full-time · IC</div>
+      <a href="contact.html" class="btn btn-ghost btn-arrow">Apply</a>
+    </div>
+    <div class="role-card">
+      <div>
+        <h3>Senior Computer Vision Engineer</h3>
+        <p class="muted mb-0">Imaging across medical, industrial, and document domains. Strong in PyTorch, ONNX, and edge inference.</p>
+      </div>
+      <div class="meta">Vancouver / Hybrid<br/>Full-time · IC</div>
+      <a href="contact.html" class="btn btn-ghost btn-arrow">Apply</a>
+    </div>
+    <div class="role-card">
+      <div>
+        <h3>Senior MLOps / Platform Engineer</h3>
+        <p class="muted mb-0">Build and scale the inference plane that runs every Ismorix engagement. K8s, Triton, vLLM, GPU economics.</p>
+      </div>
+      <div class="meta">Remote (Canada)<br/>Full-time · IC</div>
+      <a href="contact.html" class="btn btn-ghost btn-arrow">Apply</a>
+    </div>
+    <div class="role-card">
+      <div>
+        <h3>AI Safety Researcher (contract)</h3>
+        <p class="muted mb-0">Lead red-team engagements for regulated-environment clients. Two engagements per quarter, 6–10 weeks each.</p>
+      </div>
+      <div class="meta">Remote · Contract<br/>~50% time</div>
+      <a href="contact.html" class="btn btn-ghost btn-arrow">Apply</a>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-2" style="gap:64px;align-items:start;">
+      <div>
+        <span class="eyebrow lime"><span class="dot"></span>The interview</span>
+        <h2>Five conversations. No whiteboard puzzles.</h2>
+        <ol>
+          <li><strong>Founder intro (45 min)</strong> — your work, our work, mutual fit.</li>
+          <li><strong>Technical depth (90 min)</strong> — a deep dive on a system you've built. We read your code together.</li>
+          <li><strong>Architecture session (90 min)</strong> — we present a real (anonymised) past engagement. You redesign it.</li>
+          <li><strong>Practical work (paid, ~6 hours)</strong> — a small slice of real Ismorix work. We pay your hourly rate.</li>
+          <li><strong>References + offer</strong> — three working references. Offer within five business days of close.</li>
+        </ol>
+      </div>
+      <div>
+        <span class="eyebrow"><span class="dot"></span>What we ask</span>
+        <h2>You should expect us to be picky.</h2>
+        <p>We optimise for senior judgement, code quality at production scale, and the ability to embed inside someone else's organisation without losing your own clarity.</p>
+        <p>If you've shipped a real ML or AI system to production — survived the messy part — and want to do it again with better tooling and fewer meetings, we should talk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Don't see your role?</h2>
+        <p class="mb-0">If you're senior and the work calls to you, send us a note anyway. We pull-forward roles for the right people.</p>
+      </div>
+      <div class="actions">
+        <a href="contact.html" class="btn btn-primary btn-arrow">Reach out</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

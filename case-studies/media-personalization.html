@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Media personalisation — Case study — Ismorix</title>
+<meta name="description" content="Personalisation engine that doubled session depth for a top-5 streaming service. 14% subscription lift in test." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="case-studies">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Case studies</a><span class="sep">/</span>Media personalisation</div>
+    <span class="eyebrow lime"><span class="dot"></span>Media · 18 weeks · 2025</span>
+    <h1>Personalisation engine that doubled session depth.</h1>
+    <p>A top-five streaming service had hit a plateau on session depth. The home-screen carousel was driven by a heuristic that hadn't been touched in three years. Our brief was a learnable replacement that could ship behind their existing experimentation framework — and survive contact with the cold-start problem at the catalogue's deep tail.</p>
+  </section>
+
+  <section class="section container">
+    <div class="stats">
+      <div class="stat"><span class="num">2.0×</span><span class="label">session depth</span></div>
+      <div class="stat"><span class="num">+14%</span><span class="label">subscription lift</span></div>
+      <div class="stat"><span class="num">340M</span><span class="label">events / day</span></div>
+      <div class="stat"><span class="num">28ms</span><span class="label">p95 personalisation</span></div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The challenge</h2>
+      <p>The team had tried two prior vendor solutions and shelved both. The bar was concrete: a measurable lift on session depth and 90-day subscription retention, on the same A/B framework the team had been running for years. The system also had to serve the home screen at 28ms p95 across three continents.</p>
+
+      <h2>The approach</h2>
+      <ul>
+        <li><strong>Sequence model.</strong> A transformer over recent watch sequences, fine-tuned on five years of session history. We used a SASRec-derived backbone with custom positional encodings for time gaps.</li>
+        <li><strong>Bandit layer.</strong> A contextual bandit on top of the sequence model handled the explore/exploit trade-off and adapted in real time to the day-of-week and time-of-day patterns the offline model couldn't see.</li>
+        <li><strong>Cold-start.</strong> A content-based companion model ensures every new title gets exposed to a calibrated audience in its first 72 hours.</li>
+        <li><strong>Diversity constraint.</strong> A diversity head guards against degenerate recommendations (the "all sci-fi forever" failure mode) without a hard quota.</li>
+      </ul>
+
+      <h2>Evaluation discipline</h2>
+      <p>Replay buffer evaluation against six months of held-out user trajectories was the offline gate. The online surface was a sequential A/B with a Bayesian decision rule and a pre-registered analysis plan. We refused to call lift on any metric that wasn't in the analysis plan.</p>
+      <blockquote>"Ismorix is the first vendor that ran our test framework correctly. The numbers are real, the lift is real, and our finance team is finally on board with the personalisation roadmap."<br/>— SVP Product</blockquote>
+
+      <h2>The outcome</h2>
+      <p>Six weeks of A/B at 50% traffic established a 2.0× session-depth lift versus the heuristic baseline, a 14% lift on a downstream subscription-conversion metric, and no significant deltas on the safety guardrails (diversity, churn, fairness). The system has been at 100% traffic since Q1 2026.</p>
+
+      <h3>Stack used</h3>
+      <ul>
+        <li><a href="../products/agentmesh.html">AgentMesh</a> — composition of sequence model + bandit + cold-start</li>
+        <li><a href="../products/pulse.html">Pulse</a> — analytics surface for the experimentation team</li>
+        <li><a href="../products/sentinel.html">Sentinel</a> — drift detection on watch behaviour</li>
+        <li>PyTorch · custom CUDA kernels for low-latency serving</li>
+      </ul>
+
+      <h3>Related work</h3>
+      <p>See <a href="../services/multi-agent-systems.html">Multi-agent systems</a> for our composition patterns.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Personalisation that ships through your A/B framework.</h2>
+        <p class="mb-0">Engagements typically run 16 to 24 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

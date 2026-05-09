@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Data & Retrieval Engineering — Services — Ismorix</title>
+<meta name="description" content="Vector stores at billion-record scale, hybrid retrieval, semantic indexing, and data lineage you can audit." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>Data & Retrieval</div>
+    <span class="eyebrow lime"><span class="dot"></span>Data & Retrieval · 10–20 weeks</span>
+    <h1>The retrieval layer is your real moat.</h1>
+    <p>The model is rented; the data is yours. We build retrieval pipelines that hold up at billion-record scale, with hybrid search, freshness guarantees, and lineage you can audit when the regulator asks.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#deliver">What we deliver</a></li>
+          <li><a href="#retrieval">Retrieval design</a></li>
+          <li><a href="#stack">Reference stack</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="deliver">What we deliver</h2>
+        <ul>
+          <li><strong>Ingestion plane.</strong> Idempotent, lineage-tracked, with backfill and replay.</li>
+          <li><strong>Document processing.</strong> Layout-aware parsing, chunking that respects semantic boundaries, OCR fallbacks.</li>
+          <li><strong>Embedding plane.</strong> Per-domain embedding models, embedding versioning, rolling re-embeddings.</li>
+          <li><strong>Indexes.</strong> HNSW, IVF, ScaNN, or learned indexes — chosen by your latency / recall surface.</li>
+          <li><strong>Hybrid retrieval.</strong> Lexical + semantic + structured filters, fused with learned-to-rank.</li>
+          <li><strong>Freshness guarantees.</strong> Defined staleness budgets per dataset, with monitors.</li>
+        </ul>
+
+        <h2 id="retrieval">Why hybrid retrieval, every time</h2>
+        <p>Pure semantic search loses to lexical search on out-of-distribution queries. Pure lexical loses to semantic on paraphrase. The right answer is almost always hybrid, with a learned re-ranker on top. We tune the weights against your eval surface, not a generic benchmark.</p>
+        <ul>
+          <li><strong>BM25 + dense + ColBERT-style late-interaction</strong> for high-recall first stages.</li>
+          <li><strong>Cross-encoder reranker</strong> distilled from a large teacher on your domain.</li>
+          <li><strong>Structured filters</strong> (dates, jurisdictions, tenants) applied as hard constraints.</li>
+          <li><strong>Recency boosts</strong> with explicit decay functions per dataset.</li>
+        </ul>
+
+        <blockquote>"Recall@10 went from 0.61 to 0.94 in six weeks. We thought our retrieval was fine. It wasn't."<br/>— Head of Search, legal-tech platform</blockquote>
+
+        <h2 id="stack">Reference stack</h2>
+        <pre><code>Storage:    DuckDB · Apache Iceberg · S3-compatible object store
+Streaming:  SignalFlow · Arrow Flight · Kafka where needed
+Indexes:    LanceDB · Vespa · Qdrant · custom HNSW for &gt;1B records
+Embeddings: BGE · GTE · Voyage · custom domain trains
+Reranking:  bge-reranker · cross-encoder distilled to 110M
+Lineage:    OpenLineage · Marquez · custom audit log</code></pre>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>10–20 weeks</td></tr>
+            <tr><th>Fee</th><td>$280k–$840k CAD</td></tr>
+            <tr><th>Scale</th><td>Up to 4B-record corpora in production</td></tr>
+            <tr><th>Latency</th><td>p95 retrieval &lt; 80ms typical</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../insights/rag-patterns-that-scale.html">RAG patterns that scale</a> and <a href="../insights/vector-db-benchmarks.html">Vector DB benchmarks</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Build a retrieval layer your competitors can't replicate.</h2>
+        <p class="mb-0">From audit to billion-record production in 10 to 20 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

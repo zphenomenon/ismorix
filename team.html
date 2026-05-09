@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Team — Ismorix</title>
+<meta name="description" content="Ismorix is founder-led and advisor-supported. Meet the principal and the advisory board." />
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/theme.css" />
+<style>
+  .person {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+    margin-bottom: 22px;
+  }
+  .person:hover { border-color: var(--line-2); }
+  .avatar {
+    width: 220px; height: 220px; border-radius: 18px;
+    background: linear-gradient(135deg, #0a0e1a, #11172a);
+    border: 1px solid var(--line-2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar svg { width: 100%; height: 100%; }
+  .person h3 { margin-bottom: 4px; }
+  .person .role { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--cyan); margin-bottom: 18px; display: inline-block; }
+  @media (max-width: 720px) {
+    .person { grid-template-columns: 1fr; }
+    .avatar { width: 100%; height: 220px; }
+  }
+</style>
+</head>
+<body data-section="about">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><a href="about.html">About</a><span class="sep">/</span>Team</div>
+    <span class="eyebrow violet"><span class="dot"></span>Founder + advisors</span>
+    <h1>Small on purpose.</h1>
+    <p>Ismorix is founder-led. We deliberately stay small and senior — no junior leverage, no offshore second-shifts, no dilution of the work. The people you meet on day one are the people writing the code in production.</p>
+  </section>
+
+  <section class="section container">
+    <span class="eyebrow"><span class="dot"></span>Principal</span>
+    <h2 style="margin-bottom:32px;">Founder.</h2>
+
+    <div class="person">
+      <div class="avatar">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="av1" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#00d4ff" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#7c3aed" stop-opacity=".7"/>
+            </linearGradient>
+            <linearGradient id="av1-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0a0e1a"/>
+              <stop offset="1" stop-color="#060912"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="220" fill="url(#av1-bg)"/>
+          <g stroke="url(#av1)" stroke-width="1" fill="none" opacity=".55">
+            <circle cx="110" cy="110" r="20"/>
+            <circle cx="110" cy="110" r="40"/>
+            <circle cx="110" cy="110" r="62"/>
+            <circle cx="110" cy="110" r="86"/>
+          </g>
+          <g fill="#00d4ff">
+            <circle cx="60" cy="80" r="2"/>
+            <circle cx="170" cy="50" r="1.6"/>
+            <circle cx="180" cy="160" r="2"/>
+            <circle cx="42" cy="160" r="1.4"/>
+            <circle cx="110" cy="40" r="1.6"/>
+          </g>
+          <text x="110" y="116" text-anchor="middle" font-family="Space Grotesk" font-size="58" font-weight="700" fill="url(#av1)">IS</text>
+        </svg>
+      </div>
+      <div>
+        <h3>The Founder</h3>
+        <span class="role">Principal · AI Engineering · Founded 2018</span>
+        <p>Ismorix's founder has been working at the intersection of large-scale machine learning and production systems engineering since the mid-2010s. Trained as a software engineer with a graduate background in statistical learning, the founder has shipped systems at every layer of the modern AI stack: data pipelines, training infrastructure, inference platforms, agent meshes, and the safety machinery around them.</p>
+        <p>Ismorix is the founder's full-time focus. Every engagement is run hands-on — design, code, and the late-night debugging when things break.</p>
+        <div class="tags">
+          <span class="tag">LLM training</span><span class="tag">Multi-agent systems</span><span class="tag">MLOps</span><span class="tag">Vision</span><span class="tag">Cloud</span><span class="tag">Safety</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <span class="eyebrow lime"><span class="dot"></span>Advisory board</span>
+    <h2 style="margin-bottom:32px;">Senior advisors.</h2>
+    <p style="max-width:60ch;margin-bottom:32px;">Ismorix is supported by an external advisory board. Advisors are senior practitioners we have worked alongside on prior engagements. They review architecture, mentor on hard calls, and help vet sensitive technical decisions.</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>AI Safety Advisor</h3>
+        <span class="role" style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);">Adversarial robustness · alignment</span>
+        <p style="margin-top:14px;">Two decades in machine-learning security and red-teaming. Reviews adversarial test plans for every regulated-environment engagement. Former staff researcher at a top three AI lab.</p>
+      </div>
+      <div class="card violet">
+        <h3>Cloud Architecture Advisor</h3>
+        <span class="role" style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#c4a5ff;">Sovereign · multi-region · GPU</span>
+        <p style="margin-top:14px;">Has architected GPU fleets at hyperscaler scale and sovereign infrastructure for federal agencies. Helps Ismorix size capacity, plan multi-region deploys, and price inference correctly.</p>
+      </div>
+      <div class="card lime">
+        <h3>Healthcare AI Advisor</h3>
+        <span class="role" style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--lime);">PHIPA · HIPAA · clinical workflows</span>
+        <p style="margin-top:14px;">Practicing radiologist and informatician. Provides clinical sign-off on Ismorix imaging engagements and shapes the Voxel product roadmap from the user side.</p>
+      </div>
+      <div class="card">
+        <h3>Distributed Systems Advisor</h3>
+        <span class="role" style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);">Streaming · consensus · Arrow</span>
+        <p style="margin-top:14px;">Author of two widely-used open-source streaming engines. Advises on the SignalFlow data plane and the multi-region consistency model behind AgentMesh.</p>
+      </div>
+      <div class="card violet">
+        <h3>Public Sector Advisor</h3>
+        <span class="role" style="font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#c4a5ff;">Procurement · Protected B · sovereign</span>
+        <p style="margin-top:14px;">Former senior public-sector technology executive in Canada. Helps Ismorix navigate Government of Canada procurement, security accreditation, and sovereign data requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="grid grid-2" style="gap:48px;align-items:center;">
+      <p class="pull-quote">
+        "We work at the size where every engagement is <span class="accent">someone's full attention</span>."
+      </p>
+      <div>
+        <p>If you've been wondering why Ismorix doesn't list a roster of fifty engineers, that's the answer. We solve frontier problems with frontier focus, and we keep our team shape lean on purpose.</p>
+        <p>When work demands more hands, we bring in vetted specialist collaborators on a per-engagement basis — always disclosed, always coordinated under the founder's direction.</p>
+        <a href="careers.html" class="btn btn-ghost btn-arrow">Work with us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Want to talk about your project?</h2>
+        <p class="mb-0">The founder reads every inquiry and replies within two business days.</p>
+      </div>
+      <div class="actions">
+        <a href="contact.html" class="btn btn-primary btn-arrow">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

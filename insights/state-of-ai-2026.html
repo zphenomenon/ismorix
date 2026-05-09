@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The State of AI 2026 — Insights — Ismorix</title>
+<meta name="description" content="Where the frontier actually is — past the hype cycle, inside production stacks. A field report from the Ismorix engineering team." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>State of AI 2026</div>
+    <span class="eyebrow"><span class="dot"></span>Field report</span>
+    <div class="article-meta">
+      <span>Apr 2026</span><span class="dot"></span>
+      <span>12 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>The State of AI 2026.</h1>
+    <p>Where the frontier actually is — past the hype cycle, inside production stacks. Eight years in, here is the map we wish someone had handed us.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>1. The frontier is no longer scaling alone</h2>
+      <p>Two years ago, the path to capability was unambiguous: scale parameters, scale data, scale compute. The 2026 picture is more interesting. Pure-scale gains are still real but they are no longer the dominant story. The interesting frontier moves now happen in three other places: post-training, mixture composition, and the agent-level loop around the model.</p>
+      <p>Inside production stacks, we see this play out as a deliberate de-emphasis on raw model size. The teams shipping the most ambitious AI products are not the teams running the largest models — they are the teams composing several smaller models behind a sharp router with a tight verifier loop.</p>
+
+      <h2>2. The cost curve is still bending</h2>
+      <p>Token-for-token, capability-for-capability inference cost has fallen by roughly 4× year over year for the past three years. There is no sign of that curve flattening. The implication for product teams is consequential: anything that was uneconomic in 2024 deserves a second look in 2026, and anything that is economic today will be eight times cheaper by 2028.</p>
+      <p>This is not a side note. The single biggest unforced error we see in client engagements is teams designing their unit economics around 2024 inference prices. Designs that assumed model calls had to be rare are now sub-optimal; designs that called the model liberally were ahead of the curve.</p>
+
+      <h2>3. Agents have crossed into production</h2>
+      <p>For most of 2024, "agents in production" meant a glorified autocomplete. By the second half of 2025, that changed. We now have multiple engagements running production agent meshes that hold up against contractually-binding SLAs. The single largest unlock has been observability — the day you can trace, replay, and roll back an agent run, agents stop being scary.</p>
+      <blockquote>"The day we got real traces was the day agents stopped being a research project and became infrastructure."</blockquote>
+
+      <h2>4. The retrieval moat is real</h2>
+      <p>The most durable competitive advantages we see at clients are not at the model layer. They are at the retrieval layer. The teams winning have invested years into building the data plane that feeds their models, with serious engineering on chunking, embedding refresh cadence, lineage, and retrieval evaluation. Models are largely interchangeable; well-built retrieval is not.</p>
+
+      <h2>5. The safety surface is now a procurement requirement</h2>
+      <p>In 2024, AI safety was a research conversation. In 2026, it is a procurement line item. Every regulated-industry client we have onboarded in the past year has required SOC 2 + EU AI Act-aligned governance documentation as a condition of contract signature. The teams that treated safety as a phase-two concern are now buying it as an emergency phase-one deliverable.</p>
+
+      <h2>6. The talent picture has inverted</h2>
+      <p>Two years ago the scarce skill was training large models. Today the scarce skill is operating them. Senior MLOps and inference-platform engineers are harder to hire than research-track ML engineers, by a wide margin. Salary pressure has followed. Our inference-engineering hires in 2026 are getting offers at parity with senior backend engineers at top compensation bands — sometimes higher.</p>
+
+      <h2>7. What we expect in 2027</h2>
+      <ul>
+        <li>The agent ecosystem consolidates around three or four runtimes.</li>
+        <li>Pure prompt engineering becomes a junior craft; the senior craft is verifier and contract design.</li>
+        <li>Sovereign deployments become a default expectation in regulated industries, not a premium feature.</li>
+        <li>The cost curve continues to bend, and the unit economics of every AI product require a refresh.</li>
+        <li>Multimodal models become the default; text-only models become a specialised niche.</li>
+      </ul>
+
+      <p>If you want a deeper read on any of these threads, our <a href="modern-agent-stack.html">modern agent stack</a> piece dives into the architecture, and our <a href="cost-optimizing-ai.html">cost-optimisation playbook</a> goes deep on the bending curve.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Building on the frontier?</h2>
+        <p class="mb-0">We take three engagements a quarter. The founder reads every inquiry.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a conversation</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

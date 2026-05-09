@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The future of software engineering — Insights — Ismorix</title>
+<meta name="description" content="What software engineering looks like when capable LLMs are routinely embedded in the developer workflow. A working hypothesis from inside the loop." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>Future of software</div>
+    <span class="eyebrow violet"><span class="dot"></span>Future</span>
+    <div class="article-meta">
+      <span>Nov 2025</span><span class="dot"></span>
+      <span>14 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>The future of software engineering.</h1>
+    <p>What software engineering looks like when capable LLMs are routinely embedded in the developer workflow. A working hypothesis from inside the loop.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The shape of the work has changed</h2>
+      <p>Two years ago, "AI in the IDE" meant a fancy autocomplete. In 2026, it means something much larger. We routinely ship engineering work with capable LLMs as collaborators on every step of the loop — design, implementation, review, and operations. The output is more, faster, with the same number of senior engineers in the room.</p>
+      <p>The interesting question is not whether this is happening. It is what software engineering becomes when this is the default. Below is the hypothesis we are operating under.</p>
+
+      <h2>1. The senior engineer's leverage explodes</h2>
+      <p>The most senior engineers we know have always been bottlenecked by typing speed and meeting load. Capable AI in the loop removes most of that bottleneck. The senior who was producing 40% of a team's output is now producing 80% — not because the junior engineers are gone, but because the senior is doing two or three jobs in parallel where they used to do one.</p>
+
+      <h2>2. The junior craft is changing</h2>
+      <p>The work juniors did to learn — boilerplate, glue code, ticket triage — is now done by the AI. Juniors are getting earlier exposure to harder, more architectural work. Some juniors thrive in this; others don't. The selection pressure has tightened. Hiring at the junior level has gotten more deliberate, not less.</p>
+
+      <h2>3. Verifier and contract design becomes the senior craft</h2>
+      <p>If the AI writes the implementation, the senior's job becomes designing the verifier — the schema, the property test, the eval harness, the contract — that the AI must satisfy. The senior craft is shifting from "writing code" to "writing the boundary conditions inside which any sufficiently capable agent can write code."</p>
+
+      <h2>4. Code review becomes more important, not less</h2>
+      <p>One reasonable fear was that AI-written code would degrade review culture. Our experience is the opposite. When the AI is writing the diff, the human review is what enforces taste, judgement, and architectural coherence. Teams that have de-emphasised review under AI assistance have predictable failure modes. Teams that doubled down on review have absorbed AI assistance without quality regression.</p>
+
+      <h2>5. Test surfaces are now the moat</h2>
+      <p>The codebase that has a strong test surface compounds with AI assistance. The codebase that has weak tests degrades under it. If the AI can ship a change in five minutes and the test suite catches the regressions, throughput improves dramatically. If the test suite doesn't catch regressions, every shipped change is a risk.</p>
+      <blockquote>"The teams that win in this era are the ones with the best evals — not the ones with the best models."</blockquote>
+
+      <h2>6. The team shape has changed</h2>
+      <p>We deliberately keep Ismorix small and senior because senior engineers compound the most with AI in the loop. At the team scale, the shape is different too: fewer juniors, more seniors, broader scope per engineer. The "ten-engineer feature team" is gradually becoming a "three-engineer feature team with an AI bench."</p>
+
+      <h2>7. What does not change</h2>
+      <p>The hard parts of engineering — understanding a real-world problem, designing a system that survives contact with reality, debugging an incident at 3am — are still hard. The AI helps. The AI does not replace. Teams that understood this have absorbed AI as a tool. Teams that hoped AI would replace the hard parts have produced the kind of code we get hired to fix.</p>
+
+      <h2>8. What we are watching for</h2>
+      <ul>
+        <li>The migration of "code review" into "contract design" tooling.</li>
+        <li>The emergence of senior IC ladders that promote engineers on the quality of their evals, not their commits.</li>
+        <li>The shift of operational work — incidents, on-call, release management — onto AI agents under senior supervision.</li>
+        <li>The continued bending of unit economics toward small teams of senior engineers shipping ambitious products.</li>
+      </ul>
+
+      <p>We are running this hypothesis on ourselves every day. What you read on this site is written, reviewed, and shipped by a small senior team with AI in the loop. The future of software engineering, at least at our shape of company, looks a lot like the present we are already inside.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Want to embed this discipline in your team?</h2>
+        <p class="mb-0">Our <a href="../products/quantum-drafts.html">Quantum Drafts</a> product and <a href="../services/ai-strategy.html">strategy diagnostic</a> are the usual entry points.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

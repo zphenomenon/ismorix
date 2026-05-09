@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>From prototype to production — Insights — Ismorix</title>
+<meta name="description" content="The eight-week plan we run on every engagement that takes a working notebook to a system handling production traffic." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="insights">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Insights</a><span class="sep">/</span>Prototype to production</div>
+    <span class="eyebrow violet"><span class="dot"></span>Playbook</span>
+    <div class="article-meta">
+      <span>Dec 2025</span><span class="dot"></span>
+      <span>12 min read</span><span class="dot"></span>
+      <span>Ismorix Engineering</span>
+    </div>
+    <h1>From prototype to production.</h1>
+    <p>The eight-week plan we run on every engagement that takes a working notebook to a system handling production traffic.</p>
+  </section>
+
+  <section class="section container">
+    <div class="article-body">
+      <h2>The gap is real</h2>
+      <p>The distance between a notebook that works on your laptop and a system that holds up at production scale is the largest unspoken cost in modern AI engineering. Most prototypes are 10% of the work; most teams discover this only when they start trying to ship. Here is the eight-week playbook we use to close the gap.</p>
+
+      <h2>Week 1 — Production diagnostic</h2>
+      <p>Before any code is touched, a written diagnostic. What is the latency budget? What is the cost ceiling? What does the eval surface look like? What are the regulatory constraints? Who owns the system in week nine? If any of these don't have crisp answers, we stop and answer them.</p>
+
+      <h2>Week 2 — Evaluation surface</h2>
+      <p>We build the evaluation harness before we touch the model. A held-out benchmark of 1,500+ examples, an adversarial probe set, behavioural checks, and a shadow-eval runner against current production traffic. The eval is the contract between "works on a laptop" and "works in production."</p>
+
+      <h2>Week 3 — Architecture & contracts</h2>
+      <p>We freeze the architecture. Every agent boundary gets a typed contract. Every external dependency gets a circuit-breaker. Every side-effecting tool declares its compensation. The output is a one-page architecture diagram that everyone on the team can defend.</p>
+
+      <h2>Week 4 — Inference plane</h2>
+      <p>Move the model off the developer's laptop and onto a serving plane that can handle production load. vLLM or Triton, depending on workload. KV-cache offload, continuous batching, observability instrumentation. The team should be able to load-test the system on production-shaped traffic by end of week.</p>
+
+      <h2>Week 5 — Data plane</h2>
+      <p>The retrieval layer, the feature pipeline, and the lineage tracking. Most prototypes have a happy-path data flow that works for the demo dataset. Production needs idempotent, replayable, lineage-tracked ingestion. SignalFlow does the heavy lifting on most engagements.</p>
+
+      <h2>Week 6 — Safety & governance</h2>
+      <p>The probe suite from the safety engagement runs against the system. Output guardrails are wired in. Audit-grade logging is configured. The audit pack is drafted. By end of week, the system is one step away from a production launch except for the rollout discipline.</p>
+
+      <h2>Week 7 — Shadow deploy</h2>
+      <p>The system runs in production at zero percent traffic, scoring against the production model on the same requests. Discrepancies are investigated. Performance is measured under real load. The team practices the rollback procedure on a quiet afternoon, not during an incident.</p>
+
+      <h2>Week 8 — Canary &amp; cutover</h2>
+      <p>Five percent traffic. Twenty-five. Fifty. Hundred. Each step gated by an eval-and-metric check. The cutover is the boring final step of a careful process, not a high-stress event.</p>
+
+      <h2>What goes wrong, and how to recover</h2>
+      <ul>
+        <li><strong>The eval surface drifts.</strong> Add a weekly eval-refresh cadence; treat the eval as a moving target, not a fixed one.</li>
+        <li><strong>Latency budget blown.</strong> Almost always queue time, not model time. Profile end-to-end, not just the inference call.</li>
+        <li><strong>Data plane stalls.</strong> Backfill machinery is the most underbuilt part of most stacks. Build it before week five.</li>
+        <li><strong>Model drift in production.</strong> Sentinel will catch it; the discipline is whether anyone is watching the dashboards.</li>
+      </ul>
+
+      <blockquote>"The eight weeks felt slower than we wanted at week three. By week eight, we were the only team in our division shipping AI to production on schedule."</blockquote>
+
+      <p>For the engagement shape, see our <a href="../services/mlops.html">MLOps service</a>.</p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Stuck between prototype and production?</h2>
+        <p class="mb-0">An eight-to-twelve-week engagement closes the gap.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

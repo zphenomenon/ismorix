@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Computer Vision — Services — Ismorix</title>
+<meta name="description" content="Production computer vision: medical imaging, industrial inspection, document intelligence, retail analytics — from pixel to ledger entry." />
+<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/css/theme.css" />
+</head>
+<body data-section="services">
+<div id="site-nav"></div>
+
+<main>
+  <section class="page-hero container">
+    <div class="breadcrumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Services</a><span class="sep">/</span>Computer Vision</div>
+    <span class="eyebrow"><span class="dot"></span>Computer Vision · 12–28 weeks</span>
+    <h1>From pixel to ledger entry. With audit and lineage.</h1>
+    <p>We have shipped vision systems in regulated and high-throughput environments since 2019: hospital networks, manufacturing floors, federal document corpora, and retail checkout. Every pipeline includes the audit and lineage that production demands.</p>
+  </section>
+
+  <section class="section container">
+    <div class="two-col">
+      <aside>
+        <p class="muted" style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;">On this page</p>
+        <ul>
+          <li><a href="#domains">Domains</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#stack">Reference stack</a></li>
+          <li><a href="#specs">Specifications</a></li>
+        </ul>
+      </aside>
+      <div class="article-body" style="margin:0;">
+        <h2 id="domains">Domains we cover</h2>
+        <ul>
+          <li><strong>Medical imaging</strong> — CT, MRI, X-ray, ultrasound, pathology slides. PHIPA / HIPAA aligned. DICOM-native.</li>
+          <li><strong>Industrial inspection</strong> — defect detection on manufacturing lines, with sub-100ms inference at the edge.</li>
+          <li><strong>Document intelligence</strong> — layout-aware OCR, table extraction, redaction, and structured information extraction.</li>
+          <li><strong>Retail analytics</strong> — shelf, queue, and shrinkage analytics with on-prem inference for privacy.</li>
+          <li><strong>Drone and satellite</strong> — multispectral analysis for forestry, mining, and agriculture.</li>
+        </ul>
+
+        <h2 id="approach">Approach</h2>
+        <p>Vision work fails in three places that are not the model: the data pipeline, the labelling discipline, and the deployment surface. We design those three first.</p>
+        <ol>
+          <li><strong>Data plane.</strong> Idempotent ingestion, lineage from raw frame to training tensor, full provenance.</li>
+          <li><strong>Labelling discipline.</strong> Iterated labelling protocols, inter-annotator agreement scoring, active-learning loops.</li>
+          <li><strong>Deployment surface.</strong> Edge, on-prem, or cloud — chosen by latency, regulation, and cost. Always with an offline fallback.</li>
+        </ol>
+
+        <h2 id="stack">Reference stack</h2>
+        <pre><code>Models:        ConvNeXt · DINOv3 · SAM-2 · custom domain backbones
+Training:      PyTorch · timm · MMEngine · DeepSpeed for large pretrains
+Serving:       ONNX Runtime · Triton · TensorRT · OpenVINO at edge
+Data:          Voxel ingestion · DICOM-native · S3-compatible cold tier
+Observability: Sentinel for vision (confidence drift, label quality)
+Edge:          NVIDIA Jetson · Hailo · Apple Neural Engine</code></pre>
+
+        <blockquote>"The Ismorix imaging pipeline replaced two vendors and three internal tools. We retired 40,000 lines of legacy code in the process."<br/>— Director of Imaging Informatics, national hospital network</blockquote>
+
+        <h2 id="specs">Specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>Length</th><td>12–28 weeks</td></tr>
+            <tr><th>Fee</th><td>$320k–$1.2M CAD</td></tr>
+            <tr><th>Throughput</th><td>From 50 fps edge to 1.2M studies / month cloud</td></tr>
+            <tr><th>Compliance</th><td>PHIPA, HIPAA, FDA SaMD, ISO 13485 work supported</td></tr>
+            <tr><th>Stack</th><td>Built on <a href="../products/voxel.html">Voxel</a></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Related</h2>
+        <p>See <a href="../case-studies/hospital-imaging.html">Hospital imaging case study</a> for a representative engagement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Build a vision system that survives audit.</h2>
+        <p class="mb-0">From scoping to production deploy in 12 to 28 weeks.</p>
+      </div>
+      <div class="actions">
+        <a href="../contact.html" class="btn btn-primary btn-arrow">Start a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
